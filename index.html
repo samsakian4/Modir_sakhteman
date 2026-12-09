@@ -122,6 +122,41 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .badge-paid{background:var(--success-soft); color:var(--success);}
 .badge-partial{background:var(--accent-soft); color:var(--accent);}
 .badge-due{background:var(--danger-soft); color:var(--danger);}
+.badge-fund{background:rgba(76,116,183,.16); color:var(--primary-dark);}
+
+/* صندوق ساختمان */
+.fund-banner{background:var(--card); border-radius:var(--radius); box-shadow:var(--raised); padding:16px 18px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.fund-banner:active{box-shadow:var(--inset-sm);}
+.fund-banner .lbl{font-size:12px; color:var(--ink-faint); margin:0 0 4px;}
+.fund-banner .val{font-size:22px; font-weight:700; margin:0; color:var(--primary-dark);}
+.fund-banner .sub{font-size:11.5px; color:var(--ink-soft); margin:4px 0 0;}
+.monthbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0 16px;}
+.monthbar .mname{font-size:15px; font-weight:700; color:var(--primary-dark); text-align:center; flex:1;}
+.monthbar .mname small{display:block; font-size:11px; font-weight:500; color:var(--ink-faint); margin-top:2px;}
+.flow{background:var(--card); box-shadow:var(--raised); border-radius:var(--radius); padding:12px 18px; margin-bottom:6px;}
+.flow-row{display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-size:13px; color:var(--ink-soft);}
+.flow-row b{color:var(--ink); font-size:14px;}
+.flow-row.plus b{color:var(--success);}
+.flow-row.minus b{color:var(--danger);}
+.flow-row.total{border-top:1px dashed rgba(110,130,165,.4); margin-top:4px; padding-top:13px; color:var(--ink); font-weight:700;}
+.flow-row.total b{color:var(--primary-dark); font-size:16px;}
+.flow-note{font-size:11.5px; color:var(--ink-faint); margin:6px 4px 0; line-height:1.8;}
+.mini-sum{font-size:12px; color:var(--ink-soft); margin:2px 4px 12px;}
+.ledger-card{background:var(--card); border-radius:var(--radius-sm); box-shadow:var(--raised-sm); padding:13px 16px;}
+.ledger-card:active{box-shadow:var(--inset-sm);}
+.ledger-card.sel{box-shadow:var(--inset-sm);}
+.ledger-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;}
+.ledger-top b{font-size:13.5px;}
+.ledger-top span{font-size:14px; font-weight:700; color:var(--primary-dark);}
+.ledger-sub{font-size:11.5px; color:var(--ink-soft); margin:0; line-height:1.8;}
+.xbtn{background:none; border:none; color:var(--danger); font-size:11.5px; font-weight:600; padding:4px 0 0;}
+.alloc-row{background:var(--card); box-shadow:var(--raised-sm); border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:12px;}
+.alloc-row .nm{font-size:13.5px; font-weight:600; margin:0 0 2px;}
+.alloc-row .st{font-size:11.5px; color:var(--ink-soft); margin:0 0 8px;}
+.alloc-row .ln{display:flex; gap:8px; align-items:center;}
+.alloc-row input{flex:1; width:100%; border:none; background:var(--bg); border-radius:12px; box-shadow:var(--inset); padding:10px 12px; font-size:14px; color:var(--ink);}
+.alloc-sum{background:var(--bg); box-shadow:var(--inset); border-radius:14px; padding:12px 14px; font-size:12.5px; line-height:2; margin-bottom:12px;}
+.alloc-sum .bad{color:var(--danger); font-weight:700;}
 
 .empty{
   text-align:center; padding:30px 16px; color:var(--ink-faint); font-size:13px;
@@ -302,6 +337,35 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .jp-foot .small-btn{flex:1; padding:10px;}
 .vacant-tag{display:inline-block; font-size:10.5px; font-weight:600; padding:3px 10px; border-radius:20px; background:var(--bg); box-shadow:var(--inset-sm); color:var(--ink-soft);}
 .privacy-note{font-size:11.5px; color:var(--ink-soft); line-height:1.8; background:var(--bg); box-shadow:var(--inset-sm); border-radius:14px; padding:12px 14px; margin-bottom:16px;}
+
+/* ---------- اعلان‌ها و پیوست‌ها ---------- */
+.topbar-actions{display:flex; align-items:center; gap:12px;}
+.icon-btn{position:relative;}
+.bell-badge{position:absolute; top:-5px; right:-5px; min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:var(--danger); color:#fff; font-size:10.5px; font-weight:700; display:none; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.28); line-height:1;}
+.bell-badge.on{display:flex;}
+.toast{position:fixed; top:14px; left:14px; right:14px; max-width:440px; margin:0 auto; z-index:300; background:var(--card); color:var(--ink); border-radius:var(--radius-sm); padding:14px 16px; font-size:13px; line-height:1.9; box-shadow:var(--raised); border-right:4px solid var(--primary); transform:translateY(-150%); opacity:0; transition:transform .3s, opacity .3s; pointer-events:none; cursor:pointer;}
+.toast.show{transform:none; opacity:1; pointer-events:auto;}
+.notif-row{background:var(--card); border-radius:var(--radius-sm); box-shadow:var(--raised-sm); padding:13px 15px; display:flex; gap:12px; align-items:flex-start; cursor:pointer;}
+.notif-row:active{box-shadow:var(--inset-sm);}
+.notif-row.unread{border-right:4px solid var(--primary);}
+.notif-dot{width:38px; height:38px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--bg); box-shadow:var(--inset-sm); color:var(--primary-dark);}
+.notif-dot.paid{color:var(--success);}
+.notif-dot svg{width:19px; height:19px;}
+.notif-text{font-size:13px; line-height:1.95; margin:0 0 4px; color:var(--ink);}
+.notif-meta{font-size:11.5px; color:var(--ink-faint); margin:0;}
+.push-card{background:var(--card); border-radius:var(--radius-sm); box-shadow:var(--raised-sm); padding:14px 16px; margin-bottom:16px;}
+.push-card p{font-size:12.5px; line-height:1.9; margin:0 0 10px; color:var(--ink-soft);}
+.push-card .btn-primary,.push-card .btn-secondary{margin-top:0;}
+.att-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.att-chip{display:inline-flex; align-items:center; gap:2px; background:var(--bg); border-radius:14px; box-shadow:var(--inset-sm); padding:3px 4px 3px 10px; max-width:100%;}
+.att-open,.att-name{background:none; border:none; font-size:12px; color:var(--primary-dark); padding:5px 4px; display:inline-flex; align-items:center; gap:6px; max-width:230px;}
+.att-name{color:var(--ink);}
+.att-open small,.att-name small{color:var(--ink-faint); font-size:10.5px;}
+.att-open svg{flex-shrink:0;}
+.att-del{background:none; border:none; color:var(--danger); font-size:18px; line-height:1; padding:2px 7px;}
+.att-add{display:flex; align-items:center; justify-content:center; gap:8px; padding:13px; border-radius:var(--radius-sm); background:var(--bg); box-shadow:var(--raised-sm); color:var(--primary-dark); font-size:13px; font-weight:600; cursor:pointer; width:100%; border:none;}
+.att-add:active{box-shadow:var(--inset-sm);}
+.att-quick{display:inline-flex; align-items:center; gap:6px; color:var(--primary-dark); font-size:12px; font-weight:600; padding:6px 2px; cursor:pointer;}
 </style>
 </head>
 <body>
@@ -323,9 +387,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <p class="topbar-title" id="topbarTitle">شش‌دنگ</p>
         <p class="topbar-sub" id="topbarSub"></p>
       </div>
+      <div class="topbar-actions">
+      <button class="icon-btn" id="bellBtn" aria-label="اعلان‌ها"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="bell-badge" id="bellBadge"></span></button>
       <button class="icon-btn" id="settingsBtn" aria-label="تنظیمات">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       </button>
+      </div>
     </div>
   </div>
 
@@ -337,12 +404,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <p class="hero-amount" id="dashOutstanding">۰ تومان</p>
         <p class="hero-note" id="dashOutstandingNote"></p>
       </div>
+      <div class="fund-banner" onclick="goTo('fund')" role="button">
+        <div><p class="lbl">موجودی صندوق ساختمان</p><p class="val" id="dashFund">۰ تومان</p><p class="sub" id="dashFundSub"></p></div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg>
+      </div>
       <div class="stat-grid">
-        <div class="stat-card"><p class="lbl">مجموع هزینه‌ها</p><p class="val" id="statTotal">۰</p></div>
-        <div class="stat-card"><p class="lbl">دریافت‌شده</p><p class="val" id="statCollected">۰</p></div>
+        <div class="stat-card"><p class="lbl">دریافتی شارژ این ماه</p><p class="val" id="statMonthIn">۰</p></div>
+        <div class="stat-card"><p class="lbl">هزینه‌ی این ماه از صندوق</p><p class="val" id="statMonthOut">۰</p></div>
         <div class="stat-card"><p class="lbl">واحد بدهکار</p><p class="val" id="statDebtors">۰</p></div>
         <div class="stat-card"><p class="lbl">هدف فعال</p><p class="val" id="statGoals">۰</p></div>
       </div>
+
+      <div class="section-head"><h3>آخرین رویدادها</h3><button class="link-btn" onclick="openNotifsPage()">همه رویدادها</button></div>
+      <div class="card-list" id="dashNotifs"></div>
 
       <div class="section-head"><h3>وضعیت واحدها</h3><button class="link-btn" onclick="goTo('units')">همه واحدها</button></div>
       <div class="card-list" id="dashUnits"></div>
@@ -353,6 +427,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       <div class="section-head"><h3>اهداف آینده</h3><button class="link-btn" onclick="goTo('goals')">همه اهداف</button></div>
       <div class="card-list" id="dashGoals"></div>
     </div>
+
+    <div class="page" id="page-fund"></div>
 
     <div class="page" id="page-expenses">
       <div class="card-list" id="expensesList"></div>
@@ -369,6 +445,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <div class="page" id="page-expenseDetail"></div>
     <div class="page" id="page-goalDetail"></div>
     <div class="page" id="page-unitDetail"></div>
+
+    <div class="page" id="page-notifsDetail"></div>
 
     <div class="page" id="page-chat"></div>
     <div class="page" id="page-chatThread"></div>
@@ -388,12 +466,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
   <div class="bottomnav" id="bottomnav">
     <button class="navbtn" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg><span>خانه</span></button>
+    <button class="navbtn" data-tab="fund"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"></path><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"></path><circle cx="16.5" cy="14.5" r="1"></circle></svg><span>صندوق</span></button>
     <button class="navbtn" data-tab="expenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 13h6M9 17h6"></path></svg><span>هزینه‌ها</span></button>
     <button class="navbtn" data-tab="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg><span>اهداف</span></button>
     <button class="navbtn" data-tab="units"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path><path d="M9 9h1M14 9h1M9 13h1M14 13h1"></path></svg><span>واحدها</span></button>
     <button class="navbtn" data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span>چت</span></button>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="overlay">
   <div class="sheet" id="sheet">
@@ -420,7 +501,8 @@ const sb = window.supabase.createClient(SB_URL, SB_ANON_KEY, {
   auth: { storage: authStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl:false }
 });
 
-let state = {buildingName:'ساختمان من', units:[], expenses:[], goals:[]};
+let state = {buildingName:'ساختمان من', units:[], expenses:[], goals:[], monthlyCharge:0, fund:{charges:[], payments:[]}, notifs:[], attachments:[]};
+let fundPeriod = null;
 let isManager = false;
 let myUnitId = null;
 let myProfile = null;
@@ -559,24 +641,34 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;
 /* ---------- data loading (Supabase) ---------- */
 async function loadAllData(){
   try{
-  const [{data:units}, {data:settings}, {data:exps}, {data:shares}, {data:goals}, {data:contribs}] = await Promise.all([
+  const [{data:units}, {data:settings}, {data:exps}, {data:shares}, {data:goals}, {data:contribs}, {data:fCharges}, {data:fPays}, {data:nrows}, {data:arows}] = await Promise.all([
     sb.from('units').select('*').order('created_at'),
     sb.from('app_settings').select('*').eq('id',1).maybeSingle(),
     sb.from('expenses').select('*').order('date',{ascending:false}),
     sb.from('expense_shares').select('*'),
     sb.from('goals').select('*').order('created_at',{ascending:false}),
-    sb.from('goal_contributions').select('*')
+    sb.from('goal_contributions').select('*'),
+    sb.from('fund_charges').select('*'),
+    sb.from('fund_payments').select('*').order('paid_date',{ascending:false}),
+    sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(200),
+    sb.from('attachments').select('*').order('created_at')
   ]);
+  state.notifs = (nrows||[]).map(mapNotif);
+  state.attachments = (arows||[]).map(mapAttachment);
+  state.monthlyCharge = settings ? (Number(settings.monthly_charge)||0) : 0;
+  state.fund.charges = (fCharges||[]).map(c=>({id:c.id, period:c.period, unitId:c.unit_id, amountDue:Number(c.amount_due)||0}));
+  state.fund.payments = (fPays||[]).map(p=>({id:p.id, unitId:p.unit_id, period:p.period, amount:Number(p.amount)||0, paidDate:p.paid_date, method:p.method, note:p.note}));
   state.units = (units||[]).map(u=>({id:u.id, name:u.name, owner:u.owner||'', residents:Math.max(1, Number(u.residents)||1), isVacant:!!u.is_vacant}));
   state.buildingName = (settings && settings.building_name) ? settings.building_name : 'ساختمان من';
   state.expenses = (exps||[]).map(e=>({
-    id:e.id, title:e.title, category:e.category, date:e.date, note:e.note, splitMode:e.split_mode||'equal',
+    id:e.id, title:e.title, category:e.category, date:e.date, note:e.note, splitMode:e.split_mode||'equal', source:e.source||'split', amount:Number(e.amount)||0,
     shares:(shares||[]).filter(s=>s.expense_id===e.id).map(s=>({shareId:s.id, unitId:s.unit_id, amountDue:Number(s.amount_due), paidAmount:Number(s.paid_amount), paidDate:s.paid_date, method:s.method, note:s.note}))
   }));
   state.goals = (goals||[]).map(g=>({
     id:g.id, title:g.title, targetAmount:Number(g.target_amount), deadline:g.deadline, note:g.note,
-    contributions:(contribs||[]).filter(c=>c.goal_id===g.id).map(c=>({id:c.id, amount:Number(c.amount), date:c.date, source:c.source, note:c.note}))
+    contributions:(contribs||[]).filter(c=>c.goal_id===g.id).map(c=>({id:c.id, amount:Number(c.amount), date:c.date, source:c.source, note:c.note, fromFund:!!c.from_fund}))
   }));
+  updateBell();
   }catch(e){ console.error('loadAllData:', e); }
 }
 
@@ -595,8 +687,9 @@ async function loadMessages(){
 let realtimeDebounce = null;
 function subscribeAll(){
   if(msgChannel) return;
-  const tables = ['units','expenses','expense_shares','goals','goal_contributions','app_settings','messages'];
+  const tables = ['units','expenses','expense_shares','goals','goal_contributions','app_settings','messages','fund_charges','fund_payments','notifications','attachments'];
   let ch = sb.channel('all-tables-live');
+  ch = ch.on('postgres_changes', {event:'INSERT', schema:'public', table:'notifications'}, p=>{ try{ onNotifInsert(p.new); }catch(e){} });
   tables.forEach(t=>{
     ['INSERT','UPDATE','DELETE'].forEach(ev=>{
       ch = ch.on('postgres_changes', {event:ev, schema:'public', table:t}, ()=>{
@@ -612,6 +705,7 @@ function subscribeAll(){
     });
   });
   msgChannel = ch.subscribe();
+  refreshPushSilently();
 }
 
 /* ---------- auth ---------- */
@@ -634,6 +728,8 @@ async function proceedAfterAuth(){
 function logoutUnit(){
   if(confirm('از حساب خود خارج شوید؟')){
     (async()=>{
+      await removePushSub();
+      seenMem = null;
       await sb.auth.signOut();
       if(msgChannel){ try{ await sb.removeChannel(msgChannel); }catch(e){} msgChannel=null; }
       if(realtimeDebounce){ clearTimeout(realtimeDebounce); realtimeDebounce=null; }
@@ -645,7 +741,381 @@ function logoutUnit(){
   }
 }
 
+/* ---------- اعلان‌ها (زنگ، صفحه‌ی رویدادها، پوش) ---------- */
+const VAPID_PUBLIC = 'BGjjXya2Ef9-DIAfGZOD0HyezCx9mpulRd3biLI97lKyFe_8Vza8QssFtyiyzyPSK-mFkVOZcp5y09ENmr9PrKY';
+const NOTIF_DECLARED = ['expense_declared','fund_expense','charge_issued'];
+const NOTIF_PAID = ['expense_paid','charge_paid'];
+let notifFilter = 'all';
+let seenMem = null;
+let toastTimer = null;
+
+function mapNotif(n){
+  return {id:n.id, kind:n.kind, title:n.title||'', amount:Number(n.amount)||0, unitId:n.unit_id, unitName:n.unit_name||'', refId:n.ref_id, date:n.event_date, period:n.period, createdBy:n.created_by, at:n.created_at};
+}
+function mapAttachment(a){
+  return {id:a.id, ownerType:a.owner_type, ownerId:a.owner_id, path:a.path, name:a.name, mime:a.mime||'', size:Number(a.size)||0, at:a.created_at};
+}
+function notifText(n){
+  const a = toman(n.amount);
+  const u = n.unitName || 'یک واحد';
+  switch(n.kind){
+    case 'expense_declared': return `مدیر ساختمان هزینه‌ی «${n.title}» را به مبلغ ${a} اعلام کرد.`;
+    case 'fund_expense':     return `مدیر ساختمان هزینه‌ی «${n.title}» به مبلغ ${a} را در تاریخ ${fdate(n.date)} از صندوق پرداخت کرد.`;
+    case 'expense_paid':     return `${u} مبلغ ${a} بابت هزینه‌ی «${n.title}» را در تاریخ ${fdate(n.date)} پرداخت کرد.`;
+    case 'charge_issued':    return `شارژ ${n.period?pLabel(n.period):'ماه'} برای واحدها صادر شد.`;
+    case 'charge_paid':      return `${u} مبلغ ${a} شارژ ${n.period?pLabel(n.period):''} را در تاریخ ${fdate(n.date)} پرداخت کرد.`;
+    default: return n.title || 'اعلان جدید';
+  }
+}
+function notifIconSvg(kind){
+  if(NOTIF_PAID.includes(kind)) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+  if(kind==='charge_issued') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"></path><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"></path></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 13h6M9 17h6"></path></svg>';
+}
+function seenKey(){ return 'sd_seen_'+(authUser ? authUser.id : 'x'); }
+function lastSeen(){
+  if(seenMem) return seenMem;
+  let s = null; try{ s = localStorage.getItem(seenKey()); }catch(e){}
+  if(!s){ // اولین بار: اعلان‌های قدیمی را «خوانده» حساب کن
+    s = state.notifs.length ? state.notifs[0].at : new Date().toISOString();
+    try{ localStorage.setItem(seenKey(), s); }catch(e){}
+  }
+  seenMem = s; return s;
+}
+function markNotifsSeen(){
+  if(!state.notifs.length) return;
+  seenMem = state.notifs[0].at;
+  try{ localStorage.setItem(seenKey(), seenMem); }catch(e){}
+}
+function unreadNotifs(){
+  if(!authUser) return [];
+  const seen = Date.parse(lastSeen());
+  return state.notifs.filter(n=> Date.parse(n.at) > seen && n.createdBy !== authUser.id);
+}
+function updateBell(){
+  const b = document.getElementById('bellBadge'); if(!b) return;
+  const c = unreadNotifs().length;
+  b.textContent = c>99 ? '۹۹+' : c.toLocaleString('fa-IR');
+  b.classList.toggle('on', c>0);
+}
+function showToast(text, onClick){
+  const t = document.getElementById('toast'); if(!t) return;
+  t.textContent = text;
+  t.onclick = ()=>{ t.classList.remove('show'); if(onClick) onClick(); };
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 6500);
+}
+function openNotifsPage(){
+  if(detailStack.length && detailStack[detailStack.length-1].type==='notifs') return;
+  detailStack.push({type:'notifs'}); render();
+}
+function onNotifInsert(row){
+  if(!row || !authUser || row.created_by===authUser.id) return;
+  const n = mapNotif(row);
+  showToast(notifText(n), ()=> openNotifsPage());
+}
+// ثبت اعلان توسط مدیر؛ تریگر دیتابیس آن را برای همه‌ی دستگاه‌ها پوش می‌کند
+async function notify(kind, p){
+  if(!isManager || !authUser) return;
+  try{
+    const row = {kind, title:p.title||null, amount:(p.amount!=null ? Math.round(p.amount) : null), unit_id:p.unitId||null, unit_name:p.unitName||null, ref_id:p.refId||null, event_date:p.date||null, period:p.period||null, created_by:authUser.id};
+    const {error} = await sb.from('notifications').insert(row);
+    if(error) console.warn('notify:', error.message);
+  }catch(e){ console.warn('notify:', e); }
+}
+function openNotif(n){
+  if(['expense_declared','expense_paid','fund_expense'].includes(n.kind) && n.refId && state.expenses.some(x=>x.id===n.refId)){
+    detailStack.push({type:'expense', id:n.refId}); render(); return;
+  }
+  if(n.period){ fundPeriod = n.period; goTo('fund'); return; }
+}
+function notifRow(n, unread){
+  const div = document.createElement('div');
+  div.className = 'notif-row' + (unread ? ' unread' : '');
+  div.onclick = ()=> openNotif(n);
+  let tm = '';
+  try{ tm = new Date(n.at).toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit'}); }catch(e){}
+  div.innerHTML = `<div class="notif-dot ${NOTIF_PAID.includes(n.kind)?'paid':''}">${notifIconSvg(n.kind)}</div>
+    <div style="min-width:0; flex:1;"><p class="notif-text">${esc(notifText(n))}</p><p class="notif-meta">${fdate(n.at)}${tm?' · '+tm:''}</p></div>`;
+  return div;
+}
+
+/* ---------- صفحه‌ی اعلان‌ها: هزینه‌های اعلامی و پرداخت‌شده ---------- */
+function renderNotifs(){
+  const page = document.getElementById('page-notifsDetail');
+  const seenAtOpen = Date.parse(lastSeen());
+  const me = authUser ? authUser.id : null;
+  const splits = state.expenses.filter(e=>e.source!=='fund');
+  const declared = splits.reduce((s,e)=>s+expTotal(e),0);
+  const paid = splits.reduce((s,e)=>s+e.shares.reduce((a,x)=>a+Math.min(x.paidAmount,x.amountDue),0),0);
+  const fundSpent = state.expenses.filter(e=>e.source==='fund').reduce((s,e)=>s+e.amount,0);
+  const pending = splits.map(e=>({e, rem:e.shares.reduce((a,x)=>a+Math.max(0,x.amountDue-x.paidAmount),0)})).filter(x=>x.rem>0).sort((a,b)=>(b.e.date||'').localeCompare(a.e.date||''));
+  page.innerHTML = `
+    <div class="push-card" id="pushCard"></div>
+    <div class="stat-grid">
+      <div class="stat-card"><p class="lbl">هزینه‌های اعلام‌شده</p><p class="val">${fnum(declared)}</p></div>
+      <div class="stat-card"><p class="lbl">پرداخت‌شده توسط واحدها</p><p class="val">${fnum(paid)}</p></div>
+      <div class="stat-card"><p class="lbl">مانده‌ی پرداخت‌نشده</p><p class="val">${fnum(Math.max(0,declared-paid))}</p></div>
+      <div class="stat-card"><p class="lbl">پرداخت‌شده از صندوق</p><p class="val">${fnum(fundSpent)}</p></div>
+    </div>
+    <div class="section-head"><h3>رویدادها</h3></div>
+    <div class="seg" id="nf_seg" style="margin-bottom:12px;">
+      <button type="button" data-f="all">همه</button>
+      <button type="button" data-f="declared">اعلام‌شده</button>
+      <button type="button" data-f="paid">پرداخت‌ها</button>
+    </div>
+    <div class="card-list" id="nf_list"></div>
+    <div class="section-head"><h3>در انتظار پرداخت</h3></div>
+    <div class="card-list" id="nf_pending"></div>`;
+  const list = page.querySelector('#nf_list');
+  function draw(){
+    page.querySelectorAll('#nf_seg button').forEach(b=> b.classList.toggle('active', b.dataset.f===notifFilter));
+    list.innerHTML = '';
+    const items = state.notifs.filter(n=> notifFilter==='all' ? true : (notifFilter==='paid' ? NOTIF_PAID.includes(n.kind) : NOTIF_DECLARED.includes(n.kind)));
+    if(items.length===0){ list.innerHTML = '<div class="empty">هنوز رویدادی ثبت نشده.<br>هر بار که مدیر هزینه‌ای اعلام کند یا واحدی پرداخت کند، اینجا می‌آید.</div>'; return; }
+    items.slice(0,80).forEach(n=> list.appendChild(notifRow(n, n.createdBy!==me && Date.parse(n.at)>seenAtOpen)));
+  }
+  page.querySelectorAll('#nf_seg button').forEach(b=> b.onclick = ()=>{ notifFilter = b.dataset.f; draw(); });
+  draw();
+  const pw = page.querySelector('#nf_pending');
+  if(pending.length===0) pw.innerHTML = '<div class="empty">هزینه‌ی پرداخت‌نشده‌ای وجود ندارد.</div>';
+  pending.forEach(x=> pw.appendChild(expenseRow(x.e)));
+  renderPushCard();
+  markNotifsSeen(); updateBell();
+}
+
+/* ---------- اعلان پوش (Web Push) ---------- */
+function pushSupported(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window); }
+function b64ToU8(s){
+  const pad = '='.repeat((4 - s.length % 4) % 4);
+  const raw = atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  const out = new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+async function pushReg(){
+  const reg = await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  return reg;
+}
+async function savePushSub(sub){
+  const j = sub.toJSON();
+  if(!j.endpoint || !j.keys) return false;
+  const {error} = await sb.from('push_subscriptions').upsert({user_id:authUser.id, unit_id:myUnitId, endpoint:j.endpoint, p256dh:j.keys.p256dh, auth:j.keys.auth}, {onConflict:'endpoint'});
+  if(error){ console.warn('push sub:', error.message); return false; }
+  return true;
+}
+async function enablePush(){
+  if(!pushSupported()) return 'unsupported';
+  const perm = await Notification.requestPermission();
+  if(perm!=='granted') return perm;
+  const reg = await pushReg();
+  let sub = await reg.pushManager.getSubscription();
+  if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(VAPID_PUBLIC)});
+  return (await savePushSub(sub)) ? 'ok' : 'error';
+}
+// اگر قبلاً اجازه داده شده، اشتراک این دستگاه بی‌صدا تازه می‌شود
+async function refreshPushSilently(){
+  try{
+    if(!pushSupported() || Notification.permission!=='granted' || !authUser) return;
+    const reg = await pushReg();
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(VAPID_PUBLIC)});
+    await savePushSub(sub);
+  }catch(e){ console.warn('push refresh:', e); }
+}
+async function removePushSub(){
+  try{
+    if(!('serviceWorker' in navigator)) return;
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = reg && await reg.pushManager.getSubscription();
+    if(sub){ await sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+  }catch(e){ console.warn('push remove:', e); }
+}
+async function renderPushCard(){
+  const card = document.getElementById('pushCard'); if(!card) return;
+  if(!pushSupported()){
+    card.innerHTML = '<p>این مرورگر اعلان پوش را پشتیبانی نمی‌کند. در آیفون ابتدا از منوی اشتراک‌گذاری «Add to Home Screen» را بزنید و برنامه را از صفحه‌ی اصلی باز کنید.</p>';
+    return;
+  }
+  let on = false;
+  try{
+    if(Notification.permission==='granted'){
+      const reg = await navigator.serviceWorker.getRegistration();
+      on = !!(reg && await reg.pushManager.getSubscription());
+    }
+  }catch(e){}
+  const c2 = document.getElementById('pushCard'); if(!c2) return;
+  if(on){
+    c2.innerHTML = '<p style="margin:0; color:var(--success); font-weight:600;">✓ اعلان‌ها روی این دستگاه فعال است؛ هر هزینه یا پرداخت جدید برایتان نمایش داده می‌شود.</p>';
+  } else if(Notification.permission==='denied'){
+    c2.innerHTML = '<p style="margin:0;">اجازه‌ی اعلان در این مرورگر بسته شده است. از تنظیمات سایت در مرورگر، «Notifications» را روی «Allow» بگذارید و دوباره امتحان کنید.</p>';
+  } else {
+    c2.innerHTML = '<p>تا وقتی برنامه بسته است هم، با هر هزینه‌ی اعلامی یا پرداخت جدید اعلان بگیرید.</p><button class="btn-primary" id="pushEnable">فعال‌سازی اعلان روی این دستگاه</button>';
+    c2.querySelector('#pushEnable').onclick = async (ev)=>{
+      const btn = ev.currentTarget; btn.disabled = true; btn.textContent = 'در حال فعال‌سازی…';
+      let r = 'error'; try{ r = await enablePush(); }catch(e){ console.warn(e); }
+      if(r==='denied') alert('اجازه‌ی اعلان داده نشد.');
+      else if(r!=='ok') alert('فعال‌سازی اعلان انجام نشد. اگر آیفون دارید، برنامه را به صفحه‌ی اصلی اضافه کنید و از همان‌جا باز کنید.');
+      renderPushCard();
+    };
+  }
+}
+
+/* ---------- پیوست‌ها (عکس و PDF) ---------- */
+const ATT_MAX_BYTES = 8*1024*1024;
+function uuid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2,10)); }
+function fmtSize(b){ if(!b) return ''; return b>=1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(b/1024))+' KB'; }
+const CLIP_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>';
+async function compressImage(file){
+  try{
+    if(!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+    const bmp = await (window.createImageBitmap ? createImageBitmap(file) : new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=URL.createObjectURL(file); }));
+    const w = bmp.width, h = bmp.height; const k = Math.min(1, 1600/Math.max(w,h));
+    if(k===1 && file.size < 700*1024) return file;
+    const cv = document.createElement('canvas'); cv.width = Math.round(w*k); cv.height = Math.round(h*k);
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(bmp,0,0,cv.width,cv.height);
+    const blob = await new Promise(res=> cv.toBlob(res, 'image/jpeg', 0.82));
+    if(!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/,'')+'.jpg', {type:'image/jpeg'});
+  }catch(e){ return file; }
+}
+// انتخاب‌گر فایل داخل فرم‌ها
+function attPickerHtml(id){
+  return `<div class="field"><label>پیوست — عکس فاکتور یا رسید، PDF (اختیاری)</label>
+    <button type="button" class="att-add" id="${id}_btn">${CLIP_SVG}<span>افزودن فایل</span></button>
+    <input id="${id}_in" type="file" accept="image/*,application/pdf" multiple style="display:none">
+    <div class="att-list" id="${id}_list"></div></div>`;
+}
+function bindAttPicker(root, id){
+  const files = [];
+  const inp = root.querySelector('#'+id+'_in'), list = root.querySelector('#'+id+'_list');
+  function draw(){
+    list.innerHTML = files.map((f,i)=>`<span class="att-chip"><span class="att-name">${esc(f.name)} <small>${fmtSize(f.size)}</small></span><button type="button" class="att-del" data-i="${i}" aria-label="حذف">×</button></span>`).join('');
+    list.querySelectorAll('.att-del').forEach(b=> b.onclick = ()=>{ files.splice(Number(b.dataset.i),1); draw(); });
+  }
+  root.querySelector('#'+id+'_btn').onclick = ()=> inp.click();
+  inp.onchange = ()=>{
+    Array.from(inp.files||[]).forEach(f=>{
+      const okType = /^image\//.test(f.type) || f.type==='application/pdf';
+      if(!okType){ alert('«'+f.name+'»: فقط عکس یا PDF قابل پیوست است.'); return; }
+      if(f.size > 25*1024*1024){ alert('«'+f.name+'» خیلی بزرگ است.'); return; }
+      files.push(f);
+    });
+    inp.value = ''; draw();
+  };
+  return ()=> files;
+}
+// آپلود در Storage و ثبت ردیف پیوست؛ تعداد ناموفق را برمی‌گرداند
+async function uploadAttachments(files, ownerType, ownerId){
+  let failed = 0;
+  for(const f0 of (files||[])){
+    try{
+      const f = await compressImage(f0);
+      if(f.size > ATT_MAX_BYTES){ failed++; continue; }
+      let ext = (f.name.split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5);
+      if(!ext) ext = f.type==='application/pdf' ? 'pdf' : 'jpg';
+      const path = `${ownerType}/${ownerId}/${uuid()}.${ext}`;
+      const up = await sb.storage.from('attachments').upload(path, f, {contentType:f.type||'application/octet-stream', upsert:false});
+      if(up.error){ console.warn('upload:', up.error.message); failed++; continue; }
+      const {error} = await sb.from('attachments').insert({owner_type:ownerType, owner_id:ownerId, path, name:f0.name, mime:f.type||null, size:f.size, created_by:authUser.id});
+      if(error){ console.warn('attach row:', error.message); await sb.storage.from('attachments').remove([path]); failed++; }
+    }catch(e){ console.warn('attach:', e); failed++; }
+  }
+  if(failed) alert(failed.toLocaleString('fa-IR')+' پیوست بارگذاری نشد (حداکثر حجم ۸ مگابایت، فقط عکس یا PDF). بقیه‌ی اطلاعات ثبت شد.');
+  return failed;
+}
+function attsFor(ownerType, ownerId){ return state.attachments.filter(a=>a.ownerType===ownerType && a.ownerId===ownerId); }
+function attChipsHtml(ownerType, ownerId){
+  const list = attsFor(ownerType, ownerId);
+  if(!list.length) return '';
+  return '<div class="att-list">' + list.map(a=>`<span class="att-chip"><button type="button" class="att-open" data-att-open="${a.id}">${CLIP_SVG}<span>${esc(a.name)}</span><small>${fmtSize(a.size)}</small></button>${isManager?`<button type="button" class="att-del" data-att-del="${a.id}" aria-label="حذف پیوست">×</button>`:''}</span>`).join('') + '</div>';
+}
+function attAddLinkHtml(ownerType, ownerId, label){
+  return isManager ? `<span class="att-quick" data-att-add="${ownerType}:${ownerId}">${CLIP_SVG}<span>${label||'افزودن پیوست'}</span></span>` : '';
+}
+function bindAtt(root){
+  root.querySelectorAll('[data-att-open]').forEach(b=> b.onclick = (ev)=>{ ev.stopPropagation(); openAttachment(b.dataset.attOpen); });
+  root.querySelectorAll('[data-att-del]').forEach(b=> b.onclick = (ev)=>{ ev.stopPropagation(); deleteAttachment(b.dataset.attDel); });
+  root.querySelectorAll('[data-att-add]').forEach(b=> b.onclick = (ev)=>{ ev.stopPropagation(); const p = b.dataset.attAdd.split(':'); pickAndUpload(p[0], p[1]); });
+}
+function pickAndUpload(ownerType, ownerId){
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,application/pdf'; inp.multiple = true;
+  inp.onchange = async ()=>{
+    const files = Array.from(inp.files||[]); if(!files.length) return;
+    showToast('در حال بارگذاری پیوست…');
+    await uploadAttachments(files, ownerType, ownerId);
+    await loadAllData(); render();
+    showToast('پیوست ثبت شد.');
+  };
+  inp.click();
+}
+async function openAttachment(id){
+  const a = state.attachments.find(x=>x.id===id); if(!a) return;
+  const {data, error} = await sb.storage.from('attachments').createSignedUrl(a.path, 600);
+  if(error || !data){ alert('باز کردن فایل ممکن نشد: '+(error?error.message:'')); return; }
+  const url = data.signedUrl;
+  const isImg = /^image\//.test(a.mime);
+  openSheet(a.name, `${isImg ? `<img src="${esc(url)}" alt="${esc(a.name)}" style="width:100%; border-radius:12px; display:block; margin-bottom:12px;">` : ''}
+    <a class="btn-primary" href="${esc(url)}" target="_blank" rel="noopener" style="display:block; text-align:center; text-decoration:none;">${isImg?'باز کردن در تب جدید':'باز کردن فایل PDF'}</a>`);
+}
+async function deleteAttachment(id){
+  const a = state.attachments.find(x=>x.id===id); if(!a) return;
+  if(!confirm('این پیوست حذف شود؟')) return;
+  await sb.storage.from('attachments').remove([a.path]);
+  const {error} = await sb.from('attachments').delete().eq('id', id);
+  if(error){ alert('خطا در حذف: '+error.message); return; }
+  await loadAllData(); render();
+}
+// پاک‌کردن پیوست‌های وابسته وقتی هزینه یا دریافتی حذف می‌شود
+async function removeAttachmentsFor(pairs){
+  try{
+    const list = state.attachments.filter(a=> pairs.some(p=> p[0]===a.ownerType && p[1]===a.ownerId));
+    if(!list.length) return;
+    await sb.storage.from('attachments').remove(list.map(a=>a.path));
+    await sb.from('attachments').delete().in('id', list.map(a=>a.id));
+  }catch(e){ console.warn('attach cleanup:', e); }
+}
+
+/* ---------- صندوق: ماه‌های شمسی و دفتر حساب ---------- */
+function expTotal(e){ return e.source==='fund' ? e.amount : e.shares.reduce((s,x)=>s+x.amountDue,0); }
+function jPeriod(iso){ if(!iso) return ''; const j = isoToJ(String(iso).slice(0,10)); return j.jy+'-'+pad2(j.jm); }
+function curPeriod(){ return jPeriod(todayISO()); }
+function pParts(p){ const a = p.split('-').map(Number); return {jy:a[0], jm:a[1]}; }
+function pLabel(p){ const q = pParts(p); return JMONTHS[q.jm-1]+' '+faDigits(q.jy); }
+function pShift(p, n){ const q = pParts(p); let m = q.jm-1+n; const y = q.jy + Math.floor(m/12); m = ((m%12)+12)%12; return y+'-'+pad2(m+1); }
+function fnum(n){ return Math.round(Number(n)||0).toLocaleString('fa-IR'); }
+function paidFor(unitId, period){ return state.fund.payments.filter(x=>x.unitId===unitId && x.period===period).reduce((s,x)=>s+x.amount,0); }
+function unitChargeDebt(unitId){ let d=0; state.fund.charges.forEach(c=>{ if(c.unitId===unitId) d += Math.max(0, c.amountDue - paidFor(unitId, c.period)); }); return d; }
+// موجودی صندوق = دریافتی‌ها − هزینه‌های پرداخت‌شده از صندوق − انتقال به اهداف؛ مانده‌ی هر ماه به ماه بعد می‌رود
+function fundLedger(){
+  const ev = {};
+  const get = p => ev[p] || (ev[p] = {received:0, spent:0, allocated:0});
+  state.fund.payments.forEach(x=>{ if(x.paidDate) get(jPeriod(x.paidDate)).received += x.amount; });
+  state.expenses.forEach(e=>{ if(e.source==='fund' && e.date) get(jPeriod(e.date)).spent += e.amount; });
+  state.goals.forEach(g=> (g.contributions||[]).forEach(c=>{ if(c.fromFund && c.date) get(jPeriod(c.date)).allocated += c.amount; }));
+  const cur = curPeriod();
+  const keys = Object.keys(ev).sort();
+  const first = keys.length ? keys[0] : cur;
+  const last = (keys.length && keys[keys.length-1] > cur) ? keys[keys.length-1] : cur;
+  const months = []; let bal = 0, tr=0, ts=0, ta=0;
+  for(let p=first, i=0; p<=last && i<600; p=pShift(p,1), i++){
+    const m = ev[p] || {received:0, spent:0, allocated:0};
+    const opening = bal; bal = opening + m.received - m.spent - m.allocated;
+    tr += m.received; ts += m.spent; ta += m.allocated;
+    months.push({p, opening, received:m.received, spent:m.spent, allocated:m.allocated, closing:bal});
+  }
+  return {months, balance:bal, totalReceived:tr, totalSpent:ts, totalAllocated:ta, first, last};
+}
+function fundMonth(L, p){
+  const m = L.months.find(x=>x.p===p);
+  if(m) return m;
+  const base = p < L.first ? 0 : L.balance;
+  return {p, opening:base, received:0, spent:0, allocated:0, closing:base};
+}
+
 function expenseStatus(exp){
+  if(exp.source==='fund') return {label:'از صندوق', cls:'badge-fund'};
   const total = exp.shares.reduce((s,x)=>s+x.amountDue,0);
   const paid = exp.shares.reduce((s,x)=>s+Math.min(x.paidAmount,x.amountDue),0);
   if(paid<=0) return {label:'پرداخت‌نشده', cls:'badge-due'};
@@ -655,12 +1125,14 @@ function expenseStatus(exp){
 function unitOutstanding(unitId){
   let due=0, paid=0;
   state.expenses.forEach(e=> e.shares.forEach(s=>{ if(s.unitId===unitId){ due+=s.amountDue; paid+=Math.min(s.paidAmount,s.amountDue);} }));
-  return {due, paid, balance: due-paid};
+  const charge = unitChargeDebt(unitId);
+  return {due, paid, charge, split: due-paid, balance: due-paid+charge};
 }
 function totals(){
   let total=0, collected=0;
   state.expenses.forEach(e=> e.shares.forEach(s=>{ total+=s.amountDue; collected+=Math.min(s.paidAmount,s.amountDue); }));
-  return {total, collected, outstanding: total-collected};
+  const chargeOut = state.units.reduce((s,u)=> s+unitChargeDebt(u.id), 0);
+  return {total, collected, chargeOut, outstanding: total-collected+chargeOut};
 }
 
 /* ---------- render ---------- */
@@ -761,12 +1233,14 @@ async function render(){
       if(d.type==='expense') renderExpenseDetail(d.id);
       if(d.type==='goal') renderGoalDetail(d.id);
       if(d.type==='unit') renderUnitDetail(d.id);
+      if(d.type==='notifs') renderNotifs();
     }
     return;
   }
   const activePage = document.getElementById('page-'+currentTab);
   if(activePage) activePage.classList.add('active');
   if(currentTab==='dashboard') renderDashboard();
+  if(currentTab==='fund') renderFund();
   if(currentTab==='expenses') renderExpenses();
   if(currentTab==='goals') renderGoals();
   if(currentTab==='units') renderUnits();
@@ -789,14 +1263,18 @@ function renderTopbar(){
       if(d.id==='public'){ title.textContent = 'چت عمومی'; sub.textContent = 'همه واحدها'; }
       else{ const u = state.units.find(x=>x.id===d.id); title.textContent = u? u.name : 'چت خصوصی'; sub.textContent = 'چت خصوصی'; }
     }
+    if(d.type==='notifs'){ title.textContent = 'هزینه‌ها و پرداخت‌ها'; sub.textContent = 'اعلان‌ها'; }
     settingsBtn.style.visibility='hidden';
+    document.getElementById('bellBtn').style.visibility='hidden';
     return;
   }
   settingsBtn.style.visibility='visible';
+  document.getElementById('bellBtn').style.visibility='visible';
+  updateBell();
   left.innerHTML = '';
   const roleTag = isManager ? '' : ' · حالت مشاهده';
-  const titles = {dashboard: state.buildingName, expenses:'هزینه‌ها و قبوض', goals:'اهداف آینده', units:'واحدها', chat:'چت ساختمان'};
-  const subs = {dashboard: state.units.length.toLocaleString('fa-IR')+' واحد'+roleTag, expenses:roleTag.replace(' · ',''), goals:roleTag.replace(' · ',''), units:roleTag.replace(' · ',''), chat:''};
+  const titles = {dashboard: state.buildingName, fund:'صندوق ساختمان', expenses:'هزینه‌ها و قبوض', goals:'اهداف آینده', units:'واحدها', chat:'چت ساختمان'};
+  const subs = {dashboard: state.units.length.toLocaleString('fa-IR')+' واحد'+roleTag, fund:'شارژ، هزینه و مانده'+roleTag, expenses:roleTag.replace(' · ',''), goals:roleTag.replace(' · ',''), units:roleTag.replace(' · ',''), chat:''};
   title.textContent = titles[currentTab];
   sub.textContent = subs[currentTab];
 }
@@ -806,12 +1284,12 @@ function renderFab(){
   const btn = document.getElementById('fabBtn');
   if(!isManager){ fabWrap.style.display='none'; return; }
   if(detailStack.length){ fabWrap.style.display='none'; return; }
-  const map = {dashboard:null, expenses:'+ ثبت هزینه یا قبض جدید', goals:'+ هدف جدید', units:null, chat:null};
+  const map = {dashboard:null, fund:'+ ثبت هزینه از صندوق', expenses:'+ ثبت هزینه یا قبض جدید', goals:'+ هدف جدید', units:null, chat:null};
   const label = map[currentTab];
   if(!label){ fabWrap.style.display='none'; return; }
   fabWrap.style.display='block';
   btn.textContent = label;
-  btn.onclick = currentTab==='expenses' ? openExpenseForm : openGoalForm;
+  btn.onclick = currentTab==='fund' ? ()=>openExpenseForm(null,'fund') : (currentTab==='expenses' ? ()=>openExpenseForm(null,'split') : ()=>openGoalForm());
 }
 
 function goTo(tab){ currentTab = tab; detailStack=[]; render(); }
@@ -820,13 +1298,19 @@ function goTo(tab){ currentTab = tab; detailStack=[]; render(); }
 function renderDashboard(){
   const t = totals();
   document.getElementById('dashOutstanding').textContent = toman(t.outstanding);
-  document.getElementById('dashOutstandingNote').textContent = t.outstanding>0 ? 'مجموع سهم‌های پرداخت‌نشده واحدها' : 'همه واحدها تسویه هستند';
-  document.getElementById('statTotal').textContent = toman(t.total);
-  document.getElementById('statCollected').textContent = toman(t.collected);
+  document.getElementById('dashOutstandingNote').textContent = t.outstanding>0 ? 'مجموع شارژ و سهم هزینه‌های پرداخت‌نشده واحدها' : 'همه واحدها تسویه هستند';
+  const L = fundLedger(); const fm = fundMonth(L, curPeriod());
+  document.getElementById('dashFund').textContent = toman(L.balance);
+  document.getElementById('dashFundSub').textContent = 'کل دریافتی '+fnum(L.totalReceived)+' · کل هزینه '+fnum(L.totalSpent)+' · به اهداف '+fnum(L.totalAllocated);
+  document.getElementById('statMonthIn').textContent = toman(fm.received);
+  document.getElementById('statMonthOut').textContent = toman(fm.spent);
   const debtors = state.units.filter(u=>unitOutstanding(u.id).balance>0).length;
   document.getElementById('statDebtors').textContent = debtors.toLocaleString('fa-IR');
   document.getElementById('statGoals').textContent = state.goals.length.toLocaleString('fa-IR');
 
+  const dn = document.getElementById('dashNotifs'); dn.innerHTML='';
+  if(state.notifs.length===0) dn.innerHTML = '<div class="empty">هنوز رویدادی ثبت نشده. هزینه‌های اعلامی و پرداخت‌ها اینجا نمایش داده می‌شود.</div>';
+  { const seenD = Date.parse(lastSeen()); state.notifs.slice(0,3).forEach(n=> dn.appendChild(notifRow(n, n.createdBy!==authUser.id && Date.parse(n.at)>seenD))); }
   const du = document.getElementById('dashUnits');
   du.innerHTML='';
   if(state.units.length===0) du.innerHTML = '<div class="empty">واحدی ثبت نشده است.</div>';
@@ -866,7 +1350,7 @@ function expenseRow(e){
   div.className='row-card';
   div.onclick = ()=>{ detailStack.push({type:'expense', id:e.id}); render(); };
   const st = expenseStatus(e);
-  const total = e.shares.reduce((s,x)=>s+x.amountDue,0);
+  const total = expTotal(e);
   div.innerHTML = `
     <div class="row-main"><p class="row-title">${esc(e.title)}</p><p class="row-sub">${esc(e.category)} · ${fdateShort(e.date)}</p></div>
     <div class="row-right"><p class="row-amount">${toman(total)}</p><span class="row-badge ${st.cls}">${st.label}</span></div>`;
@@ -925,7 +1409,8 @@ function renderExpenseDetail(id){
   const page = document.getElementById('page-expenseDetail');
   const e = state.expenses.find(x=>x.id===id);
   if(!e){ detailStack=[]; render(); return; }
-  const total = e.shares.reduce((s,x)=>s+x.amountDue,0);
+  const isFund = e.source==='fund';
+  const total = expTotal(e);
   const paid = e.shares.reduce((s,x)=>s+Math.min(x.paidAmount,x.amountDue),0);
   const pct = total>0 ? Math.round(paid/total*100) : 0;
   page.innerHTML = `
@@ -933,15 +1418,18 @@ function renderExpenseDetail(id){
       <h2>${esc(e.title)}</h2>
       <p class="meta">${esc(e.category)} · ${fdate(e.date)}</p>
       <p class="amt">${toman(total)}</p>
+      ${isFund ? `<p class="meta" style="margin-top:10px;"><span class="row-badge badge-fund" style="margin:0;">پرداخت‌شده از صندوق ساختمان</span></p>` : `
       <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
       <p class="meta">${toman(paid)} دریافت شده از ${toman(total)}</p>
-      <p class="meta" style="margin-top:8px;">نحوه تقسیم: ${e.splitMode==='per_person' ? 'به نسبت تعداد نفرات هر واحد' : (e.splitMode==='manual' ? 'دستی' : 'مساوی بین واحدها')}</p>
+      <p class="meta" style="margin-top:8px;">نحوه تقسیم: ${e.splitMode==='per_person' ? 'به نسبت تعداد نفرات هر واحد' : (e.splitMode==='manual' ? 'دستی' : 'مساوی بین واحدها')}</p>`}
       ${e.note ? `<p class="meta" style="margin-top:8px;">${esc(e.note)}</p>` : ''}
     </div>
-    <div class="section-head" style="margin-top:0;"><h3>سهم هر واحد</h3></div>
+    <div class="section-head" style="margin-top:0;"><h3>پیوست‌ها</h3>${attAddLinkHtml('expense', e.id, '+ افزودن')}</div>
+    <div style="margin-bottom:18px;">${attChipsHtml('expense', e.id) || '<p class="row-sub" style="margin:0;">پیوستی ثبت نشده.</p>'}</div>
+    ${isFund ? '' : `<div class="section-head" style="margin-top:0;"><h3>سهم هر واحد</h3></div>`}
     <div id="expShares"></div>
     ${isManager ? `<button class="btn-secondary" id="editExpBtn">ویرایش هزینه</button>
-    <button class="btn-danger-text" id="delExpBtn">حذف این هزینه</button>` : ''}
+    <button class="btn-danger-text" id="delExpBtn">حذف این هزینه${isFund?' (مبلغ به صندوق برمی‌گردد)':''}</button>` : ''}
   `;
   const wrap = page.querySelector('#expShares');
   e.shares.forEach(s=>{
@@ -957,16 +1445,20 @@ function renderExpenseDetail(id){
         </div>
       </div>
       ${s.paidAmount>0 ? `<p class="pay-info">پرداخت‌شده: ${toman(s.paidAmount)}${s.paidDate?' · تاریخ: '+fdate(s.paidDate):''}${s.method?' · روش: '+esc(s.method):''}${remain>0?' · باقیمانده: '+toman(remain):''}</p>` : ''}
+      ${attChipsHtml('share', s.shareId)}${(isManager && s.paidAmount>0) ? '<div style="margin-top:6px;">'+attAddLinkHtml('share', s.shareId, 'افزودن رسید پرداخت')+'</div>' : ''}
     `;
     wrap.appendChild(div);
   });
+  bindAtt(page);
   if(isManager){
     wrap.querySelectorAll('[data-pay]').forEach(b=> b.onclick = ()=> openPaymentForm(e.id, b.dataset.pay));
     page.querySelector('#editExpBtn').onclick = ()=> openExpenseForm(e.id);
     page.querySelector('#delExpBtn').onclick = async ()=>{
       if(confirm('این هزینه حذف شود؟')){
+        const attPairs = [['expense', e.id], ...e.shares.map(x=>['share', x.shareId])];
         const {error:delExpErr} = await sb.from('expenses').delete().eq('id', e.id);
         if(delExpErr){ alert('خطا در حذف: '+delExpErr.message); return; }
+        await removeAttachmentsFor(attPairs);
         await loadAllData();
         detailStack=[]; render();
       }
@@ -990,7 +1482,7 @@ function renderGoalDetail(id){
       <p class="meta">${pct.toLocaleString('fa-IR')}٪ از هدف ${toman(g.targetAmount)}</p>
       ${g.note ? `<p class="meta" style="margin-top:8px;">${esc(g.note)}</p>` : ''}
     </div>
-    ${isManager ? '<button class="btn-primary" id="addContribBtn">+ ثبت واریز به این هدف</button>' : ''}
+    ${isManager ? '<button class="btn-primary" id="fundToGoalBtn">انتقال از صندوق به این هدف</button><button class="btn-secondary" id="addContribBtn">+ ثبت واریز دستی به این هدف</button>' : ''}
     <div class="section-head"><h3>تاریخچه واریزها</h3></div>
     <div id="goalContribs"></div>
     ${isManager ? `<button class="btn-secondary" id="editGoalBtn">ویرایش هدف</button>
@@ -1002,10 +1494,17 @@ function renderGoalDetail(id){
   cs.forEach(c=>{
     const div = document.createElement('div');
     div.className='row-card';
-    div.innerHTML = `<div class="row-main"><p class="row-title">${toman(c.amount)}</p><p class="row-sub">${esc(c.source||'منبع نامشخص')}${c.note?' · '+esc(c.note):''}</p></div><div class="row-right"><p class="row-sub">${fdate(c.date)}</p></div>`;
+    div.innerHTML = `<div class="row-main"><p class="row-title">${toman(c.amount)}</p><p class="row-sub">${esc(c.source||'منبع نامشخص')}${c.note?' · '+esc(c.note):''}</p>${isManager?`<button class="xbtn" data-delc="${c.id}">حذف این واریز${c.fromFund?' (به صندوق برمی‌گردد)':''}</button>`:''}</div><div class="row-right"><p class="row-sub">${fdate(c.date)}</p>${c.fromFund?'<span class="row-badge badge-fund">از صندوق</span>':''}</div>`;
     wrap.appendChild(div);
   });
   if(isManager){
+    wrap.querySelectorAll('[data-delc]').forEach(b=> b.onclick = async ()=>{
+      if(!confirm('این واریز حذف شود؟')) return;
+      const {error:dcErr} = await sb.from('goal_contributions').delete().eq('id', b.dataset.delc);
+      if(dcErr){ alert('خطا در حذف: '+dcErr.message); return; }
+      await loadAllData(); render();
+    });
+    page.querySelector('#fundToGoalBtn').onclick = ()=> openFundTransfer(g.id);
     page.querySelector('#addContribBtn').onclick = ()=> openContributionForm(g.id);
     page.querySelector('#editGoalBtn').onclick = ()=> openGoalForm(g.id);
     page.querySelector('#delGoalBtn').onclick = async ()=>{
@@ -1033,12 +1532,25 @@ function renderUnitDetail(id){
       <p class="meta">${o.balance>0 ? 'مانده بدهی این واحد' : 'این واحد بدهی ندارد'}</p>
     </div>
     ${isManager ? '<button class="btn-secondary" id="editUnitBtn">ویرایش نام، مالک و تعداد نفرات</button>' : ''}
-    <div class="section-head"><h3>تاریخچه پرداخت‌های واحد</h3></div>
+    <div class="section-head"><h3>شارژ ماهانه</h3></div>
+    <div id="unitCharges"></div>
+    <div class="section-head"><h3>سهم هزینه‌های تقسیمی</h3></div>
     <div id="unitHistory"></div>
     ${isManager ? `<button class="btn-secondary" id="vacantBtn">${u.isVacant ? 'این واحد دوباره ساکن دارد' : 'بدون ساکن شد'}</button>
     <p style="font-size:11.5px; color:var(--ink-faint); line-height:1.8; margin:8px 2px 0;">${u.isVacant ? 'این واحد در حال حاضر در هزینه‌های جدید حساب نمی‌شود.' : 'اگر ساکنی در این واحد نیست، این دکمه را بزنید تا از هزینه‌های بعدی کنار برود. هزینه‌ها و پرداخت‌های قبلی دست‌نخورده می‌مانند.'}</p>` : ''}
     ${isManager && state.units.length>1 ? '<button class="btn-danger-text" id="delUnitBtn">حذف این واحد (فقط برای ثبت اشتباه)</button>' : ''}
   `;
+  const cw = page.querySelector('#unitCharges');
+  const myCharges = state.fund.charges.filter(c=>c.unitId===u.id).sort((a,b)=> b.period.localeCompare(a.period));
+  if(myCharges.length===0) cw.innerHTML = '<div class="empty">برای این واحد هنوز شارژی صادر نشده.</div>';
+  myCharges.forEach(c=>{
+    const pd = paidFor(u.id, c.period); const rem = Math.max(0, c.amountDue - pd);
+    const div = document.createElement('div');
+    div.className='row-card'; div.style.marginBottom='12px'; div.style.cursor='pointer';
+    div.onclick = ()=>{ fundPeriod = c.period; detailStack=[]; currentTab='fund'; render(); };
+    div.innerHTML = `<div class="row-main"><p class="row-title">${pLabel(c.period)}</p><p class="row-sub">شارژ: ${toman(c.amountDue)} · پرداخت‌شده: ${toman(pd)}</p></div><div class="row-right"><span class="row-badge ${rem<=0?'badge-paid':(pd>0?'badge-partial':'badge-due')}">${rem<=0?'تسویه':(pd>0?'مانده '+fnum(rem):'پرداخت‌نشده')}</span></div>`;
+    cw.appendChild(div);
+  });
   const wrap = page.querySelector('#unitHistory');
   const rows = [];
   state.expenses.forEach(e=>{
@@ -1208,17 +1720,21 @@ document.getElementById('sheetClose').onclick = closeSheet;
 document.getElementById('overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeSheet(); });
 
 /* ---------- expense form ---------- */
-function openExpenseForm(editId){
-  const editing = editId ? state.expenses.find(x=>x.id===editId) : null;
+function openExpenseForm(editId, preset){
+  const editing = (typeof editId==='string' && editId) ? state.expenses.find(x=>x.id===editId) : null;
+  let source = editing ? editing.source : (preset==='fund' ? 'fund' : 'split');
   const catOptions = CATS.map(c=>`<option value="${c}" ${editing&&editing.category===c?'selected':''}>${c}</option>`).join('');
   const body = `
+    ${editing ? '' : `<div class="field"><label>پرداخت از کجا انجام می‌شود؟</label>
+      <div class="seg"><button type="button" id="f_src_fund">از صندوق ساختمان</button><button type="button" id="f_src_split">تقسیم بین واحدها</button></div></div>`}
     <div class="field"><label>عنوان هزینه یا قبض</label><input id="f_title" placeholder="مثلاً قبض آب مرداد ماه" value="${editing?esc(editing.title):''}"></div>
     <div class="field-row">
       <div class="field"><label>دسته</label><select id="f_cat">${catOptions}</select></div>
-      <div class="field"><label>مبلغ کل (تومان)</label><input id="f_amount" type="number" inputmode="numeric" placeholder="0" value="${editing?editing.shares.reduce((s,x)=>s+x.amountDue,0):''}"></div>
+      <div class="field"><label>مبلغ کل (تومان)</label><input id="f_amount" type="number" inputmode="numeric" placeholder="0" value="${editing?expTotal(editing):''}"></div>
     </div>
+    <p id="f_fundHint" style="display:none; font-size:11.5px; line-height:1.8; margin:-6px 2px 14px;"></p>
     <div class="field"><label>تاریخ</label>${dateField('f_date', editing?editing.date:todayISO())}</div>
-    <div class="field"><label>نحوه تقسیم بین واحدها</label>
+    <div class="field" id="f_splitField"><label>نحوه تقسیم بین واحدها</label>
       <div class="seg">
         <button type="button" id="f_split_equal" class="active">مساوی</button>
         <button type="button" id="f_split_pp">به نسبت نفرات</button>
@@ -1229,10 +1745,12 @@ function openExpenseForm(editId){
     <div id="f_preview" style="display:none;"></div>
     <div id="f_manualWrap" style="display:none;"></div>
     <div class="field"><label>توضیحات (اختیاری)</label><textarea id="f_note">${editing&&editing.note?esc(editing.note):''}</textarea></div>
+    ${attPickerHtml('f_att')}
     <div class="field-error" id="f_err" style="display:none;"></div>
     <button class="btn-primary" id="f_save">${editing?'ذخیره تغییرات':'ثبت هزینه'}</button>
   `;
   openSheet(editing?'ویرایش هزینه':'ثبت هزینه جدید', body, (root)=>{
+    const getAtt = bindAttPicker(root, 'f_att');
     let splitMode = 'equal';
     const eqBtn = root.querySelector('#f_split_equal');
     const ppBtn = root.querySelector('#f_split_pp');
@@ -1292,7 +1810,30 @@ function openExpenseForm(editId){
     manBtn.onclick = ()=>{ splitMode='manual'; buildManualRows(); refreshSplitUI(); };
     amountInput.addEventListener('input', ()=>{ if(splitMode!=='manual') refreshSplitUI(); });
 
-    if(editing){
+    const fundHint = root.querySelector('#f_fundHint');
+    const srcFundBtn = root.querySelector('#f_src_fund');
+    const srcSplitBtn = root.querySelector('#f_src_split');
+    const Lnow = fundLedger();
+    const fundAvail = Lnow.balance + (editing && editing.source==='fund' ? editing.amount : 0);
+    function applySource(){
+      const isF = source==='fund';
+      if(srcFundBtn){ srcFundBtn.classList.toggle('active', isF); srcSplitBtn.classList.toggle('active', !isF); }
+      root.querySelector('#f_splitField').style.display = isF ? 'none' : '';
+      manualWrap.style.display = (!isF && splitMode==='manual') ? 'block' : 'none';
+      preview.style.display = (!isF && splitMode==='per_person') ? 'block' : 'none';
+      fundHint.style.display = isF ? 'block' : 'none';
+      if(isF){
+        const a = Number(amountInput.value)||0;
+        const over = a > fundAvail;
+        fundHint.style.color = over ? 'var(--danger)' : 'var(--ink-faint)';
+        fundHint.textContent = 'موجودی صندوق: '+toman(fundAvail)+(a>0 ? (over ? ' — این مبلغ بیشتر از موجودی صندوق است.' : ' — بعد از این هزینه: '+toman(fundAvail-a)) : '');
+      }
+      root.querySelector('#f_save').textContent = editing ? 'ذخیره تغییرات' : (isF ? 'ثبت هزینه از صندوق' : 'ثبت هزینه');
+    }
+    if(srcFundBtn){ srcFundBtn.onclick = ()=>{ source='fund'; applySource(); }; srcSplitBtn.onclick = ()=>{ source='split'; refreshSplitUI(); applySource(); }; }
+    amountInput.addEventListener('input', ()=>{ if(source==='fund') applySource(); });
+
+    if(editing && editing.source!=='fund'){
       const total = editing.shares.reduce((s,x)=>s+x.amountDue,0);
       const matches = mode=> {
         const calc = calcShares(total, mode);
@@ -1306,6 +1847,7 @@ function openExpenseForm(editId){
       else { splitMode='manual'; buildManualRows(); }
     }
     refreshSplitUI();
+    applySource();
 
     root.querySelector('#f_save').onclick = async ()=>{
       const title = root.querySelector('#f_title').value.trim();
@@ -1317,6 +1859,24 @@ function openExpenseForm(editId){
       if(!title || !amount || amount<=0 || !date){
         err.textContent = 'عنوان، مبلغ معتبر و تاریخ را وارد کنید.'; err.style.display='block'; return;
       }
+      if(source==='fund'){
+        const amt = Math.round(amount);
+        if(amt > fundAvail && !confirm('موجودی صندوق ('+toman(fundAvail)+') کمتر از این هزینه است و موجودی منفی می‌شود. ادامه می‌دهید؟')) return;
+        let fundId = editing ? editing.id : null;
+        if(editing){
+          const {error:fe} = await sb.from('expenses').update({title, category:cat, date, note, amount:amt}).eq('id', editing.id);
+          if(fe){ err.textContent='خطا: '+fe.message; err.style.display='block'; return; }
+        } else {
+          const {data:ne, error:fe} = await sb.from('expenses').insert({title, category:cat, date, note, split_mode:'equal', source:'fund', amount:amt, created_by:authUser.id}).select().single();
+          if(fe){ err.textContent='خطا: '+fe.message; err.style.display='block'; return; }
+          fundId = ne.id;
+        }
+        const saveBtnF = root.querySelector('#f_save'); saveBtnF.disabled = true;
+        if(getAtt().length){ saveBtnF.textContent = 'در حال بارگذاری پیوست…'; await uploadAttachments(getAtt(), 'expense', fundId); }
+        if(!editing) await notify('fund_expense', {title, amount:amt, refId:fundId, date});
+        await loadAllData();
+        closeSheet(); return;
+      }
       if(active.length===0 && splitMode!=='manual'){
         err.textContent = 'همه‌ی واحدها بدون ساکن هستند؛ حداقل یک واحد باید ساکن داشته باشد.'; err.style.display='block'; return;
       }
@@ -1326,6 +1886,7 @@ function openExpenseForm(editId){
       } else {
         sharesInput = Array.from(manualWrap.querySelectorAll('.manual-share')).map(inp=>({unitId:inp.dataset.unit, amountDue:Math.round(Number(inp.value)||0)}));
       }
+      let newExpId = null, newTotal = 0;
       if(editing){
         const {error:e1} = await sb.from('expenses').update({title, category:cat, date, note, split_mode:splitMode}).eq('id', editing.id);
         if(e1){ err.textContent='خطا: '+e1.message; err.style.display='block'; return; }
@@ -1345,7 +1906,11 @@ function openExpenseForm(editId){
         const rows = sharesInput.map(si=>({expense_id:newExp.id, unit_id:si.unitId, amount_due:si.amountDue}));
         const {error:rowsErr} = await sb.from('expense_shares').insert(rows);
         if(rowsErr){ err.textContent='خطا در ذخیره سهم‌ها: '+rowsErr.message; err.style.display='block'; return; }
+        newExpId = newExp.id; newTotal = sharesInput.reduce((a,x)=>a+x.amountDue,0);
       }
+      const saveBtnS = root.querySelector('#f_save'); saveBtnS.disabled = true;
+      if(getAtt().length){ saveBtnS.textContent = 'در حال بارگذاری پیوست…'; await uploadAttachments(getAtt(), 'expense', editing ? editing.id : newExpId); }
+      if(!editing && newExpId) await notify('expense_declared', {title, amount:newTotal, refId:newExpId, date});
       await loadAllData();
       closeSheet(); render();
     };
@@ -1366,10 +1931,12 @@ function openPaymentForm(expenseId, unitId){
     <div class="field"><label>تاریخ پرداخت</label>${dateField('p_date', todayISO())}</div>
     <div class="field"><label>روش پرداخت</label><select id="p_method">${methodOptions}</select></div>
     <div class="field"><label>یادداشت (اختیاری)</label><input id="p_note" placeholder="مثلاً واریز به حساب سرایدار"></div>
+    ${attPickerHtml('p_att')}
     <div class="field-error" id="p_err" style="display:none;"></div>
     <button class="btn-primary" id="p_save">ثبت پرداخت</button>
   `;
   openSheet('ثبت پرداخت — ' + (u?u.name:''), body, (root)=>{
+    const getAtt = bindAttPicker(root, 'p_att');
     root.querySelector('#p_save').onclick = async ()=>{
       const amount = Number(root.querySelector('#p_amount').value);
       const date = root.querySelector('#p_date').dataset.iso;
@@ -1380,8 +1947,270 @@ function openPaymentForm(expenseId, unitId){
       const newPaid = Math.round((s.paidAmount||0) + amount);
       const {error} = await sb.from('expense_shares').update({paid_amount:newPaid, paid_date:date, method, note}).eq('id', s.shareId);
       if(error){ err.textContent='خطا: '+error.message; err.style.display='block'; return; }
+      const saveBtnP = root.querySelector('#p_save'); saveBtnP.disabled = true;
+      if(getAtt().length){ saveBtnP.textContent = 'در حال بارگذاری پیوست…'; await uploadAttachments(getAtt(), 'share', s.shareId); }
+      await notify('expense_paid', {title:e.title, amount:Math.round(amount), unitId, unitName:u?u.name:'', refId:e.id, date});
       await loadAllData();
       closeSheet(); render();
+    };
+  });
+}
+
+/* ---------- صندوق ساختمان ---------- */
+function renderFund(){
+  const page = document.getElementById('page-fund');
+  const L = fundLedger();
+  const cur = curPeriod();
+  if(!fundPeriod) fundPeriod = cur;
+  const P = fundPeriod;
+  const m = fundMonth(L, P);
+  const charges = state.fund.charges.filter(c=>c.period===P);
+  const issued = charges.length>0;
+  const dueSum = charges.reduce((s,c)=>s+c.amountDue,0);
+  const paidSum = charges.reduce((s,c)=>s+Math.min(paidFor(c.unitId,P), c.amountDue),0);
+  const monthExps = state.expenses.filter(e=>e.source==='fund' && jPeriod(e.date)===P).sort((a,b)=> b.date.localeCompare(a.date));
+  const monthAllocs = [];
+  state.goals.forEach(g=> (g.contributions||[]).forEach(c=>{ if(c.fromFund && jPeriod(c.date)===P) monthAllocs.push({g, c}); }));
+  monthAllocs.sort((a,b)=> b.c.date.localeCompare(a.c.date));
+  const monthPays = state.fund.payments.filter(x=>jPeriod(x.paidDate)===P).sort((a,b)=> b.paidDate.localeCompare(a.paidDate));
+  const unitName = id => { const u = state.units.find(x=>x.id===id); return u ? u.name : '—'; };
+
+  page.innerHTML = `
+    <div class="hero">
+      <p class="hero-label">موجودی صندوق ساختمان</p>
+      <p class="hero-amount">${toman(L.balance)}</p>
+      <p class="hero-note">کل دریافتی ${fnum(L.totalReceived)} · کل هزینه ${fnum(L.totalSpent)} · منتقل‌شده به اهداف ${fnum(L.totalAllocated)}</p>
+    </div>
+    ${isManager ? `<button class="btn-primary" id="fundToGoals" style="margin-top:0; margin-bottom:6px;">انتقال مانده‌ی صندوق به اهداف</button>` : ''}
+
+    <div class="monthbar">
+      <button type="button" class="jp-nav" id="fmPrev" aria-label="ماه قبل"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
+      <div class="mname">${pLabel(P)}<small>${P===cur ? 'ماه جاری' : '<a id="fmNow" style="color:var(--primary-dark); cursor:pointer;">برگشت به ماه جاری</a>'}</small></div>
+      <button type="button" class="jp-nav" id="fmNext" aria-label="ماه بعد"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
+    </div>
+
+    <div class="flow">
+      <div class="flow-row"><span>مانده از ماه قبل</span><b>${toman(m.opening)}</b></div>
+      <div class="flow-row plus"><span>+ دریافتی شارژ این ماه</span><b>${toman(m.received)}</b></div>
+      <div class="flow-row minus"><span>− هزینه‌های پرداخت‌شده از صندوق</span><b>${toman(m.spent)}</b></div>
+      <div class="flow-row minus"><span>− انتقال به اهداف</span><b>${toman(m.allocated)}</b></div>
+      <div class="flow-row total"><span>مانده‌ی پایان ماه</span><b>${toman(m.closing)}</b></div>
+    </div>
+    <p class="flow-note">مانده‌ی پایان هر ماه به ماه بعد منتقل و جمع می‌شود تا وقتی برای هدفی برداشته شود.</p>
+
+    <div class="section-head"><h3>شارژ واحدها — ${pLabel(P)}</h3>${isManager ? `<button class="link-btn" id="fundIssue">${issued?'ویرایش مبلغ‌ها':'صدور شارژ این ماه'}</button>` : ''}</div>
+    <div id="fundCharges"></div>
+
+    <div class="section-head"><h3>هزینه‌های این ماه از صندوق</h3>${isManager ? `<button class="link-btn" id="fundAddExp">+ ثبت هزینه</button>` : ''}</div>
+    <div class="card-list" id="fundExps"></div>
+
+    <div class="section-head"><h3>انتقال به اهداف در این ماه</h3></div>
+    <div class="card-list" id="fundAllocs"></div>
+
+    <div class="section-head"><h3>دریافتی‌های این ماه</h3></div>
+    <div class="card-list" id="fundPays"></div>
+
+    <div class="section-head"><h3>گردش ماه‌به‌ماه</h3></div>
+    <div class="card-list" id="fundHistory"></div>
+  `;
+
+  // ---- شارژ واحدها
+  const cw = page.querySelector('#fundCharges');
+  if(!issued){
+    cw.innerHTML = `<div class="empty">${isManager ? 'شارژ این ماه هنوز صادر نشده.<br>با «صدور شارژ این ماه» مبلغ هر واحد را ثبت کنید.' : 'شارژ این ماه هنوز صادر نشده است.'}</div>`;
+  } else {
+    const sum = document.createElement('p'); sum.className='mini-sum';
+    sum.textContent = `دریافت‌شده ${toman(paidSum)} از ${toman(dueSum)}${paidSum<dueSum ? ' — مانده '+toman(dueSum-paidSum) : ' — همه تسویه‌اند'}`;
+    cw.appendChild(sum);
+    charges.slice().sort((a,b)=> unitName(a.unitId).localeCompare(unitName(b.unitId),'fa',{numeric:true})).forEach(c=>{
+      const pd = paidFor(c.unitId, P); const rem = Math.max(0, c.amountDue-pd);
+      const div = document.createElement('div'); div.className='unit-share';
+      div.innerHTML = `<div class="unit-share-top">
+          <div><p class="unit-share-name">${esc(unitName(c.unitId))}${c.unitId===myUnitId?' <span style="color:var(--ink-faint); font-weight:400;">(شما)</span>':''}</p><p class="unit-share-due">شارژ: ${toman(c.amountDue)}${pd>0?' · پرداخت‌شده: '+toman(pd):''}</p></div>
+          <div class="unit-share-actions">${rem<=0 ? '<span class="row-badge badge-paid">تسویه</span>' : (isManager ? `<button class="small-btn mark" data-pay="${c.unitId}">ثبت دریافت</button>` : `<span class="row-badge ${pd>0?'badge-partial':'badge-due'}">${pd>0?'مانده '+fnum(rem):'پرداخت‌نشده'}</span>`)}</div>
+        </div>`;
+      cw.appendChild(div);
+    });
+    cw.querySelectorAll('[data-pay]').forEach(b=> b.onclick = ()=> openFundPayment(b.dataset.pay, P));
+  }
+
+  // ---- هزینه‌ها
+  const ew = page.querySelector('#fundExps');
+  if(monthExps.length===0) ew.innerHTML = '<div class="empty">در این ماه هزینه‌ای از صندوق پرداخت نشده.</div>';
+  monthExps.forEach(e=> ew.appendChild(expenseRow(e)));
+
+  // ---- انتقال به اهداف
+  const aw = page.querySelector('#fundAllocs');
+  if(monthAllocs.length===0) aw.innerHTML = '<div class="empty">در این ماه مبلغی به هدفی منتقل نشده.</div>';
+  monthAllocs.forEach(({g,c})=>{
+    const div = document.createElement('div'); div.className='row-card'; div.style.cursor='pointer';
+    div.onclick = ()=>{ detailStack.push({type:'goal', id:g.id}); render(); };
+    div.innerHTML = `<div class="row-main"><p class="row-title">${esc(g.title)}</p><p class="row-sub">${fdate(c.date)}${c.note?' · '+esc(c.note):''}</p></div><div class="row-right"><p class="row-amount">${toman(c.amount)}</p></div>`;
+    aw.appendChild(div);
+  });
+
+  // ---- دریافتی‌ها
+  const pw = page.querySelector('#fundPays');
+  if(monthPays.length===0) pw.innerHTML = '<div class="empty">در این ماه دریافتی ثبت نشده.</div>';
+  monthPays.forEach(x=>{
+    const div = document.createElement('div'); div.className='row-card';
+    div.innerHTML = `<div class="row-main"><p class="row-title">${esc(unitName(x.unitId))}</p><p class="row-sub">${fdate(x.paidDate)}${x.method?' · '+esc(x.method):''}${x.period!==P?' · بابت '+pLabel(x.period):''}${x.note?' · '+esc(x.note):''}</p>${attChipsHtml('fund_payment', x.id)}${isManager?'<div>'+attAddLinkHtml('fund_payment', x.id, 'افزودن رسید')+'</div>':''}${isManager?`<button class="xbtn" data-delpay="${x.id}">حذف این دریافتی</button>`:''}</div><div class="row-right"><p class="row-amount" style="color:var(--success);">${toman(x.amount)}</p></div>`;
+    pw.appendChild(div);
+  });
+
+  // ---- گردش ماه‌به‌ماه
+  const hw = page.querySelector('#fundHistory');
+  L.months.slice().reverse().forEach(mm=>{
+    const div = document.createElement('div'); div.className='ledger-card'+(mm.p===P?' sel':''); div.style.cursor='pointer';
+    div.onclick = ()=>{ fundPeriod = mm.p; render(); document.getElementById('content').scrollTo({top:0, behavior:'smooth'}); };
+    div.innerHTML = `<div class="ledger-top"><b>${pLabel(mm.p)}</b><span>${toman(mm.closing)}</span></div>
+      <p class="ledger-sub">مانده قبل ${fnum(mm.opening)} · دریافتی ${fnum(mm.received)} · هزینه ${fnum(mm.spent)} · به اهداف ${fnum(mm.allocated)}</p>`;
+    hw.appendChild(div);
+  });
+
+  // ---- رویدادها
+  page.querySelector('#fmPrev').onclick = ()=>{ fundPeriod = pShift(P,-1); render(); };
+  page.querySelector('#fmNext').onclick = ()=>{ fundPeriod = pShift(P,1); render(); };
+  bindAtt(page);
+  const nowLink = page.querySelector('#fmNow'); if(nowLink) nowLink.onclick = ()=>{ fundPeriod = cur; render(); };
+  if(isManager){
+    page.querySelector('#fundToGoals').onclick = ()=> openFundTransfer();
+    page.querySelector('#fundIssue').onclick = ()=> openIssueCharge(P);
+    page.querySelector('#fundAddExp').onclick = ()=> openExpenseForm(null,'fund');
+    page.querySelectorAll('[data-delpay]').forEach(b=> b.onclick = async ()=>{
+      if(!confirm('این دریافتی حذف شود؟ از موجودی صندوق کم می‌شود.')) return;
+      const {error:dpErr} = await sb.from('fund_payments').delete().eq('id', b.dataset.delpay);
+      if(dpErr){ alert('خطا در حذف: '+dpErr.message); return; }
+      await removeAttachmentsFor([['fund_payment', b.dataset.delpay]]);
+      await loadAllData(); render();
+    });
+  }
+}
+
+function openIssueCharge(P){
+  const existing = state.fund.charges.filter(c=>c.period===P);
+  const issued = existing.length>0;
+  const base = state.monthlyCharge || (issued ? existing[0].amountDue : 0);
+  const rowsHtml = state.units.map(u=>{
+    const ex = existing.find(c=>c.unitId===u.id);
+    const v = ex ? ex.amountDue : (u.isVacant ? 0 : base);
+    return `<div class="field"><label>${esc(u.name)}${u.isVacant?' (بدون ساکن)':''}</label><input class="ch-unit" type="number" inputmode="numeric" data-unit="${u.id}" data-vacant="${u.isVacant?1:0}" value="${v||''}" placeholder="۰"></div>`;
+  }).join('');
+  const body = `
+    <p style="font-size:12px; color:var(--ink-soft); line-height:1.9; margin:0 0 14px;">شارژ ماه <b>${pLabel(P)}</b> برای هر واحد. واحد بدون ساکن به‌طور پیش‌فرض صفر است؛ هر واحدی که مبلغ صفر یا خالی داشته باشد در این ماه شارژ نمی‌شود.</p>
+    <div class="field"><label>مبلغ شارژ ماهانه برای همه (تومان)</label><input id="ch_all" type="number" inputmode="numeric" placeholder="مثلاً ۵۰۰٬۰۰۰" value="${base||''}"></div>
+    ${rowsHtml}
+    <div class="field-error" id="ch_err" style="display:none;"></div>
+    <button class="btn-primary" id="ch_save">${issued?'ذخیره تغییرات شارژ':'صدور شارژ این ماه'}</button>`;
+  openSheet(issued?'ویرایش شارژ ماه':'صدور شارژ ماه', body, (root)=>{
+    const all = root.querySelector('#ch_all');
+    all.addEventListener('input', ()=>{
+      root.querySelectorAll('.ch-unit').forEach(inp=>{ if(inp.dataset.vacant!=='1') inp.value = all.value; });
+    });
+    root.querySelector('#ch_save').onclick = async ()=>{
+      const err = root.querySelector('#ch_err');
+      const rows = [];
+      root.querySelectorAll('.ch-unit').forEach(inp=>{ rows.push({unitId:inp.dataset.unit, amount:Math.round(Number(inp.value)||0)}); });
+      if(rows.some(r=>r.amount<0)){ err.textContent='مبلغ نمی‌تواند منفی باشد.'; err.style.display='block'; return; }
+      const upserts = rows.filter(r=>r.amount>0).map(r=>({period:P, unit_id:r.unitId, amount_due:r.amount}));
+      if(!issued && upserts.length===0){ err.textContent='حداقل برای یک واحد مبلغ وارد کنید.'; err.style.display='block'; return; }
+      if(upserts.length){
+        const {error:ue} = await sb.from('fund_charges').upsert(upserts, {onConflict:'period,unit_id'});
+        if(ue){ err.textContent='خطا: '+ue.message; err.style.display='block'; return; }
+      }
+      // واحدی که قبلاً شارژ داشته و حالا صفر شده: اگر پرداختی نداشته حذف، وگرنه مبلغش صفر می‌شود
+      for(const r of rows.filter(r=>r.amount===0)){
+        const ex = existing.find(c=>c.unitId===r.unitId); if(!ex) continue;
+        if(paidFor(r.unitId, P)>0) await sb.from('fund_charges').update({amount_due:0}).eq('id', ex.id);
+        else await sb.from('fund_charges').delete().eq('id', ex.id);
+      }
+      const dflt = Math.round(Number(all.value)||0);
+      if(dflt>0 && dflt!==state.monthlyCharge) await sb.from('app_settings').update({monthly_charge:dflt}).eq('id',1);
+      if(!issued && upserts.length) await notify('charge_issued', {title:'شارژ '+pLabel(P), amount:(dflt>0 ? dflt : upserts[0].amount_due), period:P, date:todayISO()});
+      await loadAllData();
+      closeSheet();
+    };
+  });
+}
+
+function openFundPayment(unitId, P){
+  const u = state.units.find(x=>x.id===unitId);
+  const c = state.fund.charges.find(x=>x.unitId===unitId && x.period===P);
+  if(!u || !c){ alert('شارژ این واحد پیدا نشد.'); return; }
+  const rem = Math.max(0, c.amountDue - paidFor(unitId, P));
+  const methodOptions = METHODS.map(m=>`<option value="${m}">${m}</option>`).join('');
+  const body = `
+    <p style="font-size:12px; color:var(--ink-soft); line-height:1.9; margin:0 0 14px;">شارژ ${pLabel(P)} · ${toman(c.amountDue)} · مانده ${toman(rem)}</p>
+    <div class="field"><label>مبلغ دریافتی (تومان)</label><input id="fp_amount" type="number" inputmode="numeric" value="${rem||''}"></div>
+    <div class="field"><label>تاریخ دریافت</label>${dateField('fp_date', todayISO())}</div>
+    <div class="field"><label>روش پرداخت</label><select id="fp_method">${methodOptions}</select></div>
+    <div class="field"><label>یادداشت (اختیاری)</label><input id="fp_note"></div>
+    ${attPickerHtml('fp_att')}
+    <div class="field-error" id="fp_err" style="display:none;"></div>
+    <button class="btn-primary" id="fp_save">ثبت دریافت</button>`;
+  openSheet('دریافت شارژ — '+u.name, body, (root)=>{
+    const getAtt = bindAttPicker(root, 'fp_att');
+    root.querySelector('#fp_save').onclick = async ()=>{
+      const amount = Math.round(Number(root.querySelector('#fp_amount').value));
+      const date = root.querySelector('#fp_date').dataset.iso;
+      const err = root.querySelector('#fp_err');
+      if(!(amount>0) || !date){ err.textContent='مبلغ و تاریخ را درست وارد کنید.'; err.style.display='block'; return; }
+      const {data:newPay, error:pe} = await sb.from('fund_payments').insert({unit_id:unitId, period:P, amount, paid_date:date, method:root.querySelector('#fp_method').value, note:root.querySelector('#fp_note').value.trim()}).select().single();
+      if(pe){ err.textContent='خطا: '+pe.message; err.style.display='block'; return; }
+      const saveBtnC = root.querySelector('#fp_save'); saveBtnC.disabled = true;
+      if(getAtt().length){ saveBtnC.textContent = 'در حال بارگذاری پیوست…'; await uploadAttachments(getAtt(), 'fund_payment', newPay.id); }
+      await notify('charge_paid', {title:'شارژ '+pLabel(P), amount, unitId, unitName:u.name, period:P, date});
+      await loadAllData();
+      closeSheet();
+    };
+  });
+}
+
+// انتقال از مانده‌ی صندوق به یک یا چند هدف (در یک بار)
+function openFundTransfer(focusGoalId){
+  if(state.goals.length===0){ alert('اول از بخش «اهداف» یک هدف تعریف کنید.'); return; }
+  const L = fundLedger(); const avail = L.balance;
+  const rows = state.goals.map(g=>{
+    const saved = savedAmount(g); const need = Math.max(0, g.targetAmount - saved);
+    return `<div class="alloc-row"><p class="nm">${esc(g.title)}</p><p class="st">جمع‌شده ${toman(saved)} از ${toman(g.targetAmount)}${need>0?' — کم‌مانده '+toman(need):' — به هدف رسیده'}</p>
+      <div class="ln"><input class="al-in" type="number" inputmode="numeric" placeholder="مبلغ انتقال" data-goal="${g.id}" data-need="${need}"><button type="button" class="small-btn al-fill" data-goal="${g.id}">تکمیل هدف</button></div></div>`;
+  }).join('');
+  const body = `
+    <div class="alloc-sum">موجودی صندوق: <b>${toman(avail)}</b></div>
+    ${rows}
+    <div class="alloc-sum" id="al_sum"></div>
+    <div class="field"><label>تاریخ انتقال</label>${dateField('al_date', todayISO())}</div>
+    <div class="field"><label>یادداشت (اختیاری)</label><input id="al_note" placeholder="مثلاً مانده‌ی یک‌ساله‌ی صندوق"></div>
+    <div class="field-error" id="al_err" style="display:none;"></div>
+    <button class="btn-primary" id="al_save">ثبت انتقال از صندوق</button>`;
+  openSheet('انتقال از صندوق به اهداف', body, (root)=>{
+    const ins = Array.from(root.querySelectorAll('.al-in'));
+    const sumEl = root.querySelector('#al_sum');
+    const total = ()=> ins.reduce((s,i)=> s+Math.max(0, Math.round(Number(i.value)||0)), 0);
+    function refresh(){
+      const t = total(); const left = avail - t;
+      sumEl.innerHTML = `جمع انتقال: <b>${toman(t)}</b><br>مانده‌ی صندوق بعد از انتقال: <b class="${left<0?'bad':''}">${toman(left)}</b>${left<0?'<br><span class="bad">مبلغ‌ها بیشتر از موجودی صندوق است.</span>':''}`;
+    }
+    ins.forEach(i=> i.addEventListener('input', refresh));
+    root.querySelectorAll('.al-fill').forEach(b=> b.onclick = ()=>{
+      const inp = ins.find(i=>i.dataset.goal===b.dataset.goal);
+      const others = ins.filter(i=>i!==inp).reduce((s,i)=> s+Math.max(0, Math.round(Number(i.value)||0)), 0);
+      inp.value = Math.max(0, Math.min(Number(inp.dataset.need), avail-others)) || '';
+      refresh();
+    });
+    if(focusGoalId){ const f = ins.find(i=>i.dataset.goal===focusGoalId); if(f) setTimeout(()=>f.focus(), 50); }
+    refresh();
+    root.querySelector('#al_save').onclick = async ()=>{
+      const err = root.querySelector('#al_err');
+      const date = root.querySelector('#al_date').dataset.iso;
+      const note = root.querySelector('#al_note').value.trim();
+      const items = ins.map(i=>({goal_id:i.dataset.goal, amount:Math.round(Number(i.value)||0)})).filter(x=>x.amount>0);
+      if(items.length===0 || !date){ err.textContent='برای حداقل یک هدف مبلغ و تاریخ را وارد کنید.'; err.style.display='block'; return; }
+      if(total()>avail && !confirm('مبلغ انتقال بیشتر از موجودی صندوق است و موجودی منفی می‌شود. ادامه می‌دهید؟')) return;
+      const {error:te} = await sb.from('goal_contributions').insert(items.map(x=>({goal_id:x.goal_id, amount:x.amount, date, source:'صندوق ساختمان', note, from_fund:true})));
+      if(te){ err.textContent='خطا: '+te.message; err.style.display='block'; return; }
+      await loadAllData();
+      closeSheet();
     };
   });
 }
@@ -1506,6 +2335,7 @@ document.getElementById('settingsBtn').onclick = async ()=>{
     const body = `
       ${whoamiRow}
       <div class="field"><label>نام ساختمان</label><input id="s_name" value="${esc(state.buildingName)}"></div>
+      <div class="field"><label>شارژ ماهانه‌ی هر واحد (تومان) — مبلغ پیش‌فرض صندوق</label><input id="s_charge" type="number" inputmode="numeric" placeholder="مثلاً ۵۰۰٬۰۰۰" value="${state.monthlyCharge||''}"></div>
       <p style="font-size:12px; color:var(--ink-soft); line-height:1.8;">شما مدیر ساختمان هستید و امکان ثبت و ویرایش اطلاعات را دارید. سایر افراد فقط مشاهده می‌کنند.</p>
       <div class="field-error" id="s_err" style="display:none;"></div>
       <button class="btn-primary" id="s_save">ذخیره تغییرات</button>
@@ -1515,8 +2345,9 @@ document.getElementById('settingsBtn').onclick = async ()=>{
       root.querySelector('#s_unit_logout').onclick = logoutUnit;
       root.querySelector('#s_save').onclick = async ()=>{
         const name = root.querySelector('#s_name').value.trim() || 'ساختمان من';
-        await sb.from('app_settings').update({building_name:name}).eq('id',1);
-        state.buildingName = name;
+        const charge = Math.max(0, Math.round(Number(root.querySelector('#s_charge').value)||0));
+        await sb.from('app_settings').update({building_name:name, monthly_charge:charge}).eq('id',1);
+        state.buildingName = name; state.monthlyCharge = charge;
         closeSheet(); render();
       };
       root.querySelector('#s_logout').onclick = async ()=>{
@@ -1561,7 +2392,10 @@ document.querySelectorAll('.navbtn').forEach(b=> b.onclick = ()=> goTo(b.dataset
     if(myProfile){ await loadMessages(); subscribeAll(); }
   }
   render();
+  if(location.hash==='#notifs' && myProfile){ try{ history.replaceState(null,'',location.pathname); }catch(e){} openNotifsPage(); }
 })();
+document.getElementById('bellBtn').onclick = ()=>{ if(authUser && myProfile) openNotifsPage(); };
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e=>{ if(e.data==='open-notifications' && authUser && myProfile){ detailStack=[]; openNotifsPage(); } });
 </script>
 </body>
 </html>
