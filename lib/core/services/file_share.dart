@@ -5,7 +5,7 @@ import 'package:share_plus/share_plus.dart';
 /// Cross-platform "save / open / share" for in-memory files.
 /// On web this triggers a browser download; on mobile it opens the share sheet.
 Future<void> deliverFile({required Uint8List bytes, required String fileName, required String mimeType}) async {
-  await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, name: fileName, mimeType: mimeType)], fileNameOverrides: [fileName]));
+  await Share.shareXFiles([XFile.fromData(bytes, name: fileName, mimeType: mimeType)], fileNameOverrides: [fileName]);
 }
 
 String mimeTypeFor(String fileName) {
