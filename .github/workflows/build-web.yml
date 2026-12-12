@@ -35,6 +35,11 @@ jobs:
           for f in $D/*.log; do tail -c 60000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
           git checkout --orphan ci-logs && git rm -rf . >/dev/null 2>&1 || true
           cp $D/*.log . && git add *.log && git commit -qm "ci logs ${{ github.sha }}" && git push -f origin ci-logs
+      - name: Publish built site to web-dist branch
+        run: |
+          cp -r build/web /tmp/site && cd /tmp/site && touch .nojekyll
+          git init -q -b web-dist && git add -A && git commit -qm "web build ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web-dist
       - uses: actions/upload-artifact@v4
         with:
           name: web-build
