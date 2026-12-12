@@ -26,7 +26,7 @@ jobs:
           flutter analyze --no-fatal-infos --no-fatal-warnings > /tmp/logs/02-analyze.log 2>&1 || true
           flutter test > /tmp/logs/03-test.log 2>&1 || true
           # --no-web-resources-cdn: bundle CanvasKit locally (no gstatic.com — blocked in Iran)
-          flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first > /tmp/logs/04-build.log 2>&1 || { echo "failed=build" >> $GITHUB_OUTPUT; exit 1; }
+          flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first --base-href /Modir_sakhteman/ > /tmp/logs/04-build.log 2>&1 || { echo "failed=build" >> $GITHUB_OUTPUT; exit 1; }
       - name: Publish logs to ci-logs branch
         if: always()
         run: |
