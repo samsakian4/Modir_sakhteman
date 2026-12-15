@@ -94,7 +94,7 @@ class BuildingRepository {
 
 final Provider<BuildingRepository> buildingRepositoryProvider = Provider<BuildingRepository>((ref) => BuildingRepository(SupabaseService.client));
 
-final FutureProvider<List<BuildingMember>> buildingMembersProvider = FutureProvider.autoDispose<List<BuildingMember>>((ref) async {
+final AutoDisposeFutureProvider<List<BuildingMember>> buildingMembersProvider = FutureProvider.autoDispose<List<BuildingMember>>((ref) async {
   final result = await ref.read(buildingRepositoryProvider).listMembers();
   return result.fold((f) => throw f, (l) => l);
 });
