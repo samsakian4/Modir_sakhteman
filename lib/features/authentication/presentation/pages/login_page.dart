@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/router.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/utils/currency_formatter.dart';
@@ -81,6 +84,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
                           : const Text('ورود'),
                     ),
+                    TextButton(onPressed: isSubmitting ? null : () => context.go(AppRoutes.register), child: const Text('حساب ندارید؟ ثبت‌نام')),
                     const SizedBox(height: AppDimensions.spaceXXL),
                     Center(child: Text('نسخه ${AppConstants.appVersion}', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant))),
                   ],

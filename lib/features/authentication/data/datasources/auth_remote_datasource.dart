@@ -8,6 +8,7 @@ import '../models/app_user_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<AppUserModel> login({required String phone, required String password});
+  Future<AppUserModel> signUp({required String fullName, required String phone, required String password});
   Future<void> logout();
   Future<AppUserModel?> getCurrentUser();
 }
@@ -27,6 +28,34 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return await _fetchProfile(authUser.id);
     } on supa.AuthException {
       throw const AuthException();
+    } on AppException {
+      rethrow;
+    } catch (e) {
+      throw _classifyUnknownError(e);
+    }
+  }
+
+  @override
+  Future<AppUserModel> signUp({required String fullName, required String phone, required String password}) async {
+    try {
+      final AuthResponse response = await _client.auth.signUp(
+        email: _emailForPhone(phone),
+        password: password,
+        data: {'full_name': fullName, 'phone': phone},
+      );
+      final User? authUser = response.user;
+      if (authUser == null) throw const ServerException('ثبت‌نام انجام نشد.');
+      if (response.session == null) {
+        // Supabase returns a user without session for an already-registered email
+        // (or when "Confirm email" is still enabled on the project).
+        throw const ServerException('این شماره قبلاً ثبت‌نام کرده است؛ وارد شوید. (یا تأیید ایمیل در Supabase فعال است)');
+      }
+      return await _fetchProfile(authUser.id);
+    } on supa.AuthException catch (e) {
+      final String m = e.message.toLowerCase();
+      if (m.contains('already') || m.contains('registered')) throw const ServerException('این شماره قبلاً ثبت‌نام کرده است؛ وارد شوید.');
+      if (m.contains('password')) throw const ServerException('رمز عبور باید حداقل ۶ کاراکتر باشد.');
+      throw ServerException(e.message);
     } on AppException {
       rethrow;
     } catch (e) {

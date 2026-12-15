@@ -19,6 +19,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, AppUser>> signUp({required String fullName, required String phone, required String password}) async {
+    try {
+      return Right(await _remote.signUp(fullName: fullName, phone: phone, password: password));
+    } catch (e) {
+      return Left(mapExceptionToFailure(e));
+    }
+  }
+
+  @override
   Future<Either<Failure, void>> logout() async {
     try {
       await _remote.logout();

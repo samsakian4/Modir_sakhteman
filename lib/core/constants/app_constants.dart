@@ -5,6 +5,7 @@ abstract class AppConstants {
   static const int minPasswordLength = 6;
   static const String iranPhoneRegexPattern = r'^09\d{9}$';
   static const String authEmailDomain = 'building-charge.local';
+  static const String inviteBaseUrl = 'https://samsakian4.github.io/Modir_sakhteman/#/join/';
   static const int maxAttachmentSizeMb = 10;
   static const List<String> allowedAttachmentExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
   static const String hiveDashboardBox = 'dashboard_cache';

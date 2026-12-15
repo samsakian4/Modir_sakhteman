@@ -1,6 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:hive_flutter/hive_flutter.dart';
+
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/services/supabase_service.dart';
 import '../../data/datasources/auth_remote_datasource.dart';
@@ -10,11 +13,13 @@ import '../../domain/repositories/auth_repository.dart';
 import '../../domain/usecases/get_current_user_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/logout_usecase.dart';
+import '../../domain/usecases/sign_up_usecase.dart';
 import 'auth_state.dart';
 
 final Provider<AuthRemoteDataSource> authRemoteDataSourceProvider = Provider<AuthRemoteDataSource>((ref) => AuthRemoteDataSourceImpl(SupabaseService.client));
 final Provider<AuthRepository> authRepositoryProvider = Provider<AuthRepository>((ref) => AuthRepositoryImpl(ref.watch(authRemoteDataSourceProvider)));
 final Provider<LoginUseCase> loginUseCaseProvider = Provider<LoginUseCase>((ref) => LoginUseCase(ref.watch(authRepositoryProvider)));
+final Provider<SignUpUseCase> signUpUseCaseProvider = Provider<SignUpUseCase>((ref) => SignUpUseCase(ref.watch(authRepositoryProvider)));
 final Provider<LogoutUseCase> logoutUseCaseProvider = Provider<LogoutUseCase>((ref) => LogoutUseCase(ref.watch(authRepositoryProvider)));
 final Provider<GetCurrentUserUseCase> getCurrentUserUseCaseProvider = Provider<GetCurrentUserUseCase>((ref) => GetCurrentUserUseCase(ref.watch(authRepositoryProvider)));
 
@@ -29,6 +34,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
   GetCurrentUserUseCase get _getCurrentUser => ref.read(getCurrentUserUseCaseProvider);
   LoginUseCase get _login => ref.read(loginUseCaseProvider);
+  SignUpUseCase get _signUp => ref.read(signUpUseCaseProvider);
   LogoutUseCase get _logout => ref.read(logoutUseCaseProvider);
 
   Future<void> _restoreSession() async {
@@ -45,20 +51,64 @@ class AuthNotifier extends Notifier<AuthState> {
         return false;
       },
       (user) {
-        state = AuthAuthenticated(userId: user.id, fullName: user.fullName, role: user.role, apartmentId: user.apartmentId);
+        state = _authenticated(user);
         return true;
       },
     );
   }
 
+  Future<bool> signUp({required String fullName, required String phone, required String password}) async {
+    state = const AuthLoading();
+    final Either<Failure, AppUser> result = await _signUp(fullName: fullName, phone: phone, password: password);
+    return result.fold(
+      (failure) {
+        state = AuthUnauthenticated(errorMessage: failure.message);
+        return false;
+      },
+      (user) {
+        state = _authenticated(user);
+        return true;
+      },
+    );
+  }
+
+  /// Re-reads profile + membership (after create/join/approve, or while waiting for approval).
+  Future<void> refreshProfile() async {
+    final Either<Failure, AppUser?> result = await _getCurrentUser();
+    result.fold((_) {}, (user) {
+      if (user != null) state = _authenticated(user);
+    });
+  }
+
+  AuthAuthenticated _authenticated(AppUser user) => AuthAuthenticated(
+        userId: user.id,
+        fullName: user.fullName,
+        role: user.role,
+        apartmentId: user.apartmentId,
+        buildingId: user.buildingId,
+        buildingName: user.buildingName,
+        inviteCode: user.inviteCode,
+        memberStatus: user.memberStatus,
+        unitLabel: user.unitLabel,
+      );
+
   Future<void> logout() async {
     await _logout();
+    await _clearLocalCaches();
     state = const AuthUnauthenticated();
+  }
+
+  Future<void> _clearLocalCaches() async {
+    for (final String box in [AppConstants.hiveDashboardBox, AppConstants.hiveApartmentsBox, AppConstants.hivePaymentsBox, AppConstants.hiveExpensesBox, AppConstants.hiveGoalsBox]) {
+      try {
+        if (Hive.isBoxOpen(box)) await Hive.box<Map>(box).clear();
+      } catch (_) {}
+    }
   }
 
   AuthState _stateForUser(AppUser? user) {
     if (user == null) return const AuthUnauthenticated();
-    return AuthAuthenticated(userId: user.id, fullName: user.fullName, role: user.role, apartmentId: user.apartmentId);
+    return _authenticated(user);
   }
 }
 

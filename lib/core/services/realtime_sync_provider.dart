@@ -12,6 +12,17 @@ import '../../features/reports/presentation/providers/report_providers.dart';
 import '../constants/supabase_constants.dart';
 import 'supabase_service.dart';
 
+/// Drops every cached data provider (used when the account / building changes).
+void invalidateAllData(Ref ref) {
+  ref.invalidate(dashboardSummaryProvider);
+  ref.invalidate(recentActivityProvider);
+  ref.invalidate(paymentListProvider);
+  ref.invalidate(expenseListProvider);
+  ref.invalidate(apartmentListProvider);
+  ref.invalidate(goalListProvider);
+  ref.invalidate(monthlyReportProvider);
+}
+
 /// Listens to table changes and invalidates the affected providers so every
 /// screen stays current without manual refresh. Watch it once from the app shell.
 final Provider<void> realtimeSyncProvider = Provider<void>((ref) {

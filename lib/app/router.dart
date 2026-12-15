@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/services/realtime_sync_provider.dart';
 import '../features/apartments/presentation/pages/apartment_detail_page.dart';
 import '../features/apartments/presentation/pages/apartment_form_page.dart';
 import '../features/apartments/presentation/pages/apartments_page.dart';
 import '../features/authentication/presentation/pages/login_page.dart';
+import '../features/authentication/presentation/pages/register_page.dart';
+import '../features/authentication/presentation/providers/auth_state.dart';
+import '../features/building/data/building_repository.dart';
+import '../features/building/presentation/pages/building_page.dart';
+import '../features/building/presentation/pages/onboarding_page.dart';
+import '../features/building/presentation/pages/pending_page.dart';
 import '../features/authentication/presentation/providers/auth_provider.dart';
 import '../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../features/expenses/presentation/pages/expense_form_page.dart';
@@ -24,6 +31,11 @@ abstract class AppRoutes {
   AppRoutes._();
 
   static const String login = '/login';
+  static const String register = '/register';
+  static const String onboarding = '/onboarding';
+  static const String pending = '/pending';
+  static const String building = '/building';
+  static const String joinPrefix = '/join/';
   static const String dashboard = '/dashboard';
   static const String transactions = '/transactions';
   static const String goals = '/goals';
@@ -49,11 +61,21 @@ abstract class AppRoutes {
 /// re-evaluate its redirect logic whenever the signed-in state changes.
 class _AuthRefreshNotifier extends ChangeNotifier {
   _AuthRefreshNotifier(Ref ref) {
-    ref.listen<bool?>(isAuthenticatedProvider, (previous, next) {
-      if (previous != next) notifyListeners();
+    ref.listen<AuthState>(authProvider, (previous, next) {
+      if (_key(previous) != _key(next)) {
+        invalidateAllData(ref);
+        notifyListeners();
+      }
     });
   }
 }
+
+/// Coarse routing-relevant state: changes only when the redirect outcome can change.
+String _key(AuthState? s) => switch (s) {
+      null || AuthInitial() || AuthLoading() => 'unknown',
+      AuthUnauthenticated() => 'out',
+      AuthAuthenticated(:final memberStatus) => 'in:${memberStatus ?? 'none'}',
+    };
 
 final Provider<GoRouter> goRouterProvider = Provider<GoRouter>((ref) {
   final _AuthRefreshNotifier refreshNotifier = _AuthRefreshNotifier(ref);
@@ -63,16 +85,37 @@ final Provider<GoRouter> goRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: AppRoutes.dashboard,
     refreshListenable: refreshNotifier,
     redirect: (context, state) {
-      final bool? isAuthenticated = ref.read(isAuthenticatedProvider);
-      final bool isLoggingIn = state.matchedLocation == AppRoutes.login;
+      final AuthState auth = ref.read(authProvider);
+      final String loc = state.matchedLocation;
+      if (loc.startsWith(AppRoutes.joinPrefix)) return null; // handled by the join route itself
+      if (auth is AuthInitial || auth is AuthLoading) return null;
 
-      if (isAuthenticated == null) return null;
-      if (!isAuthenticated) return isLoggingIn ? null : AppRoutes.login;
-      if (isLoggingIn) return AppRoutes.dashboard;
+      const Set<String> publicPages = {AppRoutes.login, AppRoutes.register};
+      if (auth is AuthUnauthenticated) return publicPages.contains(loc) ? null : AppRoutes.login;
+
+      if (auth is AuthAuthenticated) {
+        if (auth.hasNoBuilding) return loc == AppRoutes.onboarding ? null : AppRoutes.onboarding;
+        if (auth.isPending) return loc == AppRoutes.pending ? null : AppRoutes.pending;
+        const Set<String> entryPages = {AppRoutes.login, AppRoutes.register, AppRoutes.onboarding, AppRoutes.pending};
+        if (entryPages.contains(loc)) return AppRoutes.dashboard;
+      }
       return null;
     },
     routes: [
       GoRoute(path: AppRoutes.login, builder: (context, state) => const LoginPage()),
+      GoRoute(path: AppRoutes.register, builder: (context, state) => const RegisterPage()),
+      GoRoute(path: AppRoutes.onboarding, builder: (context, state) => const OnboardingPage()),
+      GoRoute(path: AppRoutes.pending, builder: (context, state) => const PendingPage()),
+      GoRoute(path: AppRoutes.building, builder: (context, state) => const BuildingPage()),
+      GoRoute(
+        path: '/join/:code',
+        redirect: (context, state) {
+          ref.read(pendingInviteProvider.notifier).set(state.pathParameters['code']?.toUpperCase());
+          final AuthState auth = ref.read(authProvider);
+          return auth is AuthAuthenticated ? AppRoutes.dashboard : AppRoutes.register;
+        },
+        builder: (context, state) => const SizedBox.shrink(),
+      ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [

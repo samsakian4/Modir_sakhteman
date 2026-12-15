@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/router.dart';
 
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/errors/failures.dart';
@@ -22,7 +25,7 @@ class DashboardPage extends ConsumerWidget {
     final AsyncValue<DashboardSummary> summaryAsync = ref.watch(dashboardSummaryProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('داشبورد'), actions: [IconButton(icon: const Icon(Icons.logout_rounded), tooltip: 'خروج', onPressed: () => ref.read(authProvider.notifier).logout())]),
+      appBar: AppBar(title: const Text('داشبورد'), actions: [IconButton(icon: const Icon(Icons.group_add_outlined), tooltip: 'ساختمان و دعوت', onPressed: () => context.push(AppRoutes.building)), IconButton(icon: const Icon(Icons.logout_rounded), tooltip: 'خروج', onPressed: () => ref.read(authProvider.notifier).logout())]),
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(dashboardSummaryProvider);
