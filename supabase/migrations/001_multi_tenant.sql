@@ -97,7 +97,8 @@ create table public.apartments (
   notes text,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
-  unique (building_id, unit_number)
+  unique (building_id, unit_number),
+  unique (id, building_id)
 );
 alter table public.building_members
   add constraint building_members_apartment_fk foreign key (apartment_id) references public.apartments(id) on delete set null;
@@ -113,7 +114,7 @@ create table public.monthly_charge_rates (
 create table public.charge_payments (
   id uuid primary key default gen_random_uuid(),
   building_id uuid not null default public.current_building_id() references public.buildings(id) on delete cascade,
-  apartment_id uuid not null references public.apartments(id) on delete restrict,
+  apartment_id uuid not null,
   amount numeric(14,0) not null check (amount > 0),
   payment_date date not null,
   year int not null,
@@ -121,7 +122,9 @@ create table public.charge_payments (
   description text,
   is_void boolean not null default false,
   created_by uuid default auth.uid(),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  -- the apartment must belong to the same building as the payment (tenant integrity)
+  foreign key (apartment_id, building_id) references public.apartments (id, building_id) on delete restrict
 );
 create unique index charge_payments_one_valid_per_month on public.charge_payments (apartment_id, year, month) where not is_void;
 create index on public.charge_payments (building_id, year, month);

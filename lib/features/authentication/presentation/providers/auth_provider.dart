@@ -39,7 +39,11 @@ class AuthNotifier extends Notifier<AuthState> {
 
   Future<void> _restoreSession() async {
     final Either<Failure, AppUser?> result = await _getCurrentUser();
-    state = result.fold((failure) => AuthUnauthenticated(errorMessage: failure.message), (user) => _stateForUser(user));
+    state = result.fold(
+      // A transient failure (offline, 5xx) must not kick a signed-in user out.
+      (failure) => state is AuthAuthenticated ? state : AuthUnauthenticated(errorMessage: failure.message),
+      (user) => _stateForUser(user),
+    );
   }
 
   Future<bool> login({required String phone, required String password}) async {
