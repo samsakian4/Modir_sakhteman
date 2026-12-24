@@ -53,6 +53,16 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return await _fetchProfile(authUser.id);
     } on supa.AuthException catch (e) {
       final String m = e.message.toLowerCase();
+      final int? code = int.tryParse(e.statusCode ?? '');
+      if (m.contains('decode') || m.contains('unexpected') || m.contains('database error') || (code != null && code >= 500)) {
+        // The server answered with a non-JSON / 5xx error. The account may still have been
+        // created (profile trigger / mail step failed afterwards), so try signing in.
+        try {
+          final AuthResponse r = await _client.auth.signInWithPassword(email: _emailForPhone(phone), password: password);
+          if (r.user != null) return await _fetchProfile(r.user!.id);
+        } catch (_) {}
+        throw const ServerException('پاسخ نامعتبر از سرور. در Supabase تأیید ایمیل (Confirm email) را خاموش و اسکریپت SQL را اجرا کنید؛ سپس دوباره تلاش کنید.');
+      }
       if (m.contains('already') || m.contains('registered')) throw const ServerException('این شماره قبلاً ثبت‌نام کرده است؛ وارد شوید.');
       if (m.contains('password')) throw const ServerException('رمز عبور باید حداقل ۶ کاراکتر باشد.');
       throw ServerException(e.message);
