@@ -1,0 +1,17 @@
+
+::group::✅ Passing tests
+✅ Goal progress (rule 6) computes percentage
+✅ Goal progress (rule 6) caps at 100
+✅ Goal progress (rule 6) zero target is 0
+✅ CurrencyFormatter persian digits
+✅ CurrencyFormatter english digits
+✅ CurrencyFormatter formats with separators
+✅ CurrencyFormatter parses formatted input
+✅ CurrencyFormatter parse empty is null
+✅ Validators amount rejects zero/empty
+✅ Validators phone
+✅ Validators password min length
+✅ GoalStatus db mapping
+::endgroup::
+
+🎉 12 tests passed.
