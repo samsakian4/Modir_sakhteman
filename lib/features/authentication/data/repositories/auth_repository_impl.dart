@@ -9,40 +9,36 @@ class AuthRepositoryImpl implements AuthRepository {
   const AuthRepositoryImpl(this._remote);
   final AuthRemoteDataSource _remote;
 
-  @override
-  Future<Either<Failure, AppUser>> login({required String phone, required String password}) async {
+  Future<Either<Failure, T>> _guard<T>(Future<T> Function() body) async {
     try {
-      return Right(await _remote.login(phone: phone, password: password));
+      return Right(await body());
     } catch (e) {
       return Left(mapExceptionToFailure(e));
     }
   }
 
   @override
-  Future<Either<Failure, AppUser>> signUp({required String fullName, required String phone, required String password}) async {
-    try {
-      return Right(await _remote.signUp(fullName: fullName, phone: phone, password: password));
-    } catch (e) {
-      return Left(mapExceptionToFailure(e));
-    }
-  }
+  Future<Either<Failure, AppUser>> login({required String email, required String password}) => _guard(() => _remote.login(email: email, password: password));
 
   @override
-  Future<Either<Failure, void>> logout() async {
-    try {
-      await _remote.logout();
-      return const Right(null);
-    } catch (e) {
-      return Left(mapExceptionToFailure(e));
-    }
-  }
+  Future<Either<Failure, AppUser?>> signUp({required String fullName, required String phone, required String email, required String password}) =>
+      _guard(() => _remote.signUp(fullName: fullName, phone: phone, email: email, password: password));
 
   @override
-  Future<Either<Failure, AppUser?>> getCurrentUser() async {
-    try {
-      return Right(await _remote.getCurrentUser());
-    } catch (e) {
-      return Left(mapExceptionToFailure(e));
-    }
-  }
+  Future<Either<Failure, void>> resendConfirmation(String email) => _guard(() => _remote.resendConfirmation(email));
+
+  @override
+  Future<Either<Failure, void>> logout() => _guard(() => _remote.logout());
+
+  @override
+  Future<Either<Failure, AppUser?>> getCurrentUser() => _guard(() => _remote.getCurrentUser());
+
+  @override
+  Future<Either<Failure, void>> sendPasswordReset(String email) => _guard(() => _remote.sendPasswordReset(email));
+
+  @override
+  Future<Either<Failure, void>> verifyRecoveryCode({required String email, required String code}) => _guard(() => _remote.verifyRecoveryCode(email: email, code: code));
+
+  @override
+  Future<Either<Failure, void>> updatePassword(String newPassword) => _guard(() => _remote.updatePassword(newPassword));
 }

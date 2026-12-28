@@ -380,7 +380,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   insert into public.profiles (id, full_name, phone)
   values (new.id, coalesce(new.raw_user_meta_data ->> 'full_name', ''),
-          coalesce(new.raw_user_meta_data ->> 'phone', split_part(new.email, '@', 1)))
+          coalesce(new.raw_user_meta_data ->> 'phone', ''))
   on conflict (id) do nothing;
   return new;
 end $$;
@@ -388,7 +388,7 @@ create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
 insert into public.profiles (id, full_name, phone)
-select id, coalesce(raw_user_meta_data ->> 'full_name', ''), coalesce(raw_user_meta_data ->> 'phone', split_part(email, '@', 1))
+select id, coalesce(raw_user_meta_data ->> 'full_name', ''), coalesce(raw_user_meta_data ->> 'phone', '')
 from auth.users on conflict (id) do nothing;
 
 -- The app reads the signed-in user's own profile + membership through this view

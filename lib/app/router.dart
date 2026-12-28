@@ -6,7 +6,9 @@ import '../core/services/realtime_sync_provider.dart';
 import '../features/apartments/presentation/pages/apartment_detail_page.dart';
 import '../features/apartments/presentation/pages/apartment_form_page.dart';
 import '../features/apartments/presentation/pages/apartments_page.dart';
+import '../features/authentication/presentation/pages/forgot_password_page.dart';
 import '../features/authentication/presentation/pages/login_page.dart';
+import '../features/authentication/presentation/pages/reset_password_page.dart';
 import '../features/authentication/presentation/pages/register_page.dart';
 import '../features/authentication/presentation/providers/auth_state.dart';
 import '../features/building/data/building_repository.dart';
@@ -32,6 +34,8 @@ abstract class AppRoutes {
 
   static const String login = '/login';
   static const String register = '/register';
+  static const String forgotPassword = '/forgot-password';
+  static const String resetPassword = '/reset-password';
   static const String onboarding = '/onboarding';
   static const String pending = '/pending';
   static const String building = '/building';
@@ -61,6 +65,7 @@ abstract class AppRoutes {
 /// re-evaluate its redirect logic whenever the signed-in state changes.
 class _AuthRefreshNotifier extends ChangeNotifier {
   _AuthRefreshNotifier(Ref ref) {
+    ref.listen<bool>(recoveryProvider, (previous, next) => notifyListeners());
     ref.listen<AuthState>(authProvider, (previous, next) {
       if (_key(previous) != _key(next)) {
         invalidateAllData(ref);
@@ -88,15 +93,16 @@ final Provider<GoRouter> goRouterProvider = Provider<GoRouter>((ref) {
       final AuthState auth = ref.read(authProvider);
       final String loc = state.matchedLocation;
       if (loc.startsWith(AppRoutes.joinPrefix)) return null; // handled by the join route itself
+      if (ref.read(recoveryProvider)) return loc == AppRoutes.resetPassword ? null : AppRoutes.resetPassword;
       if (auth is AuthInitial || auth is AuthLoading) return null;
 
-      const Set<String> publicPages = {AppRoutes.login, AppRoutes.register};
+      const Set<String> publicPages = {AppRoutes.login, AppRoutes.register, AppRoutes.forgotPassword};
       if (auth is AuthUnauthenticated) return publicPages.contains(loc) ? null : AppRoutes.login;
 
       if (auth is AuthAuthenticated) {
         if (auth.hasNoBuilding) return loc == AppRoutes.onboarding ? null : AppRoutes.onboarding;
         if (auth.isPending) return loc == AppRoutes.pending ? null : AppRoutes.pending;
-        const Set<String> entryPages = {AppRoutes.login, AppRoutes.register, AppRoutes.onboarding, AppRoutes.pending};
+        const Set<String> entryPages = {AppRoutes.login, AppRoutes.register, AppRoutes.forgotPassword, AppRoutes.resetPassword, AppRoutes.onboarding, AppRoutes.pending};
         if (entryPages.contains(loc)) return AppRoutes.dashboard;
       }
       return null;
@@ -104,6 +110,8 @@ final Provider<GoRouter> goRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: AppRoutes.login, builder: (context, state) => const LoginPage()),
       GoRoute(path: AppRoutes.register, builder: (context, state) => const RegisterPage()),
+      GoRoute(path: AppRoutes.forgotPassword, builder: (context, state) => const ForgotPasswordPage()),
+      GoRoute(path: AppRoutes.resetPassword, builder: (context, state) => const ResetPasswordPage()),
       GoRoute(path: AppRoutes.onboarding, builder: (context, state) => const OnboardingPage()),
       GoRoute(path: AppRoutes.pending, builder: (context, state) => const PendingPage()),
       GoRoute(path: AppRoutes.building, builder: (context, state) => const BuildingPage()),

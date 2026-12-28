@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthChangeEvent;
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/errors/failures.dart';
@@ -22,6 +23,8 @@ final Provider<LoginUseCase> loginUseCaseProvider = Provider<LoginUseCase>((ref)
 final Provider<SignUpUseCase> signUpUseCaseProvider = Provider<SignUpUseCase>((ref) => SignUpUseCase(ref.watch(authRepositoryProvider)));
 final Provider<LogoutUseCase> logoutUseCaseProvider = Provider<LogoutUseCase>((ref) => LogoutUseCase(ref.watch(authRepositoryProvider)));
 final Provider<GetCurrentUserUseCase> getCurrentUserUseCaseProvider = Provider<GetCurrentUserUseCase>((ref) => GetCurrentUserUseCase(ref.watch(authRepositoryProvider)));
+
+enum SignUpResult { signedIn, confirmEmail, failed }
 
 class AuthNotifier extends Notifier<AuthState> {
   @override
@@ -46,9 +49,9 @@ class AuthNotifier extends Notifier<AuthState> {
     );
   }
 
-  Future<bool> login({required String phone, required String password}) async {
+  Future<bool> login({required String email, required String password}) async {
     state = const AuthLoading();
-    final Either<Failure, AppUser> result = await _login(phone: phone, password: password);
+    final Either<Failure, AppUser> result = await _login(email: email, password: password);
     return result.fold(
       (failure) {
         state = AuthUnauthenticated(errorMessage: failure.message);
@@ -61,20 +64,32 @@ class AuthNotifier extends Notifier<AuthState> {
     );
   }
 
-  Future<bool> signUp({required String fullName, required String phone, required String password}) async {
+  Future<SignUpResult> signUp({required String fullName, required String phone, required String email, required String password}) async {
     state = const AuthLoading();
-    final Either<Failure, AppUser> result = await _signUp(fullName: fullName, phone: phone, password: password);
+    final Either<Failure, AppUser?> result = await _signUp(fullName: fullName, phone: phone, email: email, password: password);
     return result.fold(
       (failure) {
         state = AuthUnauthenticated(errorMessage: failure.message);
-        return false;
+        return SignUpResult.failed;
       },
       (user) {
+        if (user == null) {
+          state = const AuthUnauthenticated();
+          return SignUpResult.confirmEmail;
+        }
         state = _authenticated(user);
-        return true;
+        return SignUpResult.signedIn;
       },
     );
   }
+
+  AuthRepository get _repo => ref.read(authRepositoryProvider);
+
+  /// Each returns null on success, or a Persian error message.
+  Future<String?> resendConfirmation(String email) async => (await _repo.resendConfirmation(email)).fold((f) => f.message, (_) => null);
+  Future<String?> sendPasswordReset(String email) async => (await _repo.sendPasswordReset(email)).fold((f) => f.message, (_) => null);
+  Future<String?> verifyRecoveryCode({required String email, required String code}) async => (await _repo.verifyRecoveryCode(email: email, code: code)).fold((f) => f.message, (_) => null);
+  Future<String?> updatePassword(String newPassword) async => (await _repo.updatePassword(newPassword)).fold((f) => f.message, (_) => null);
 
   /// Re-reads profile + membership (after create/join/approve, or while waiting for approval).
   Future<void> refreshProfile() async {
@@ -126,3 +141,19 @@ final Provider<bool?> isAuthenticatedProvider = Provider<bool?>((ref) {
     AuthUnauthenticated() => false,
   };
 });
+
+/// True while the user must choose a new password (opened a recovery link / verified a code).
+class RecoveryNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    final sub = SupabaseService.auth.onAuthStateChange.listen((data) {
+      if (data.event == AuthChangeEvent.passwordRecovery) state = true;
+    });
+    ref.onDispose(sub.cancel);
+    return SupabaseService.openedFromRecoveryLink;
+  }
+
+  void set(bool value) => state = value;
+}
+
+final NotifierProvider<RecoveryNotifier, bool> recoveryProvider = NotifierProvider<RecoveryNotifier, bool>(RecoveryNotifier.new);

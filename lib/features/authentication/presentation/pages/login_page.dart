@@ -6,12 +6,11 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_dimensions.dart';
-import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../providers/auth_provider.dart';
 import '../providers/auth_state.dart';
 import '../widgets/password_text_field.dart';
-import '../widgets/phone_text_field.dart';
+import '../widgets/email_text_field.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -21,20 +20,19 @@ class LoginPage extends ConsumerStatefulWidget {
 
 class _LoginPageState extends ConsumerState<LoginPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    _phoneController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final String phone = CurrencyFormatter.toEnglishDigits(_phoneController.text.trim());
-    await ref.read(authProvider.notifier).login(phone: phone, password: _passwordController.text);
+    await ref.read(authProvider.notifier).login(email: _emailController.text.trim(), password: _passwordController.text);
   }
 
   @override
@@ -73,7 +71,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     const SizedBox(height: AppDimensions.spaceM),
                     Text(AppConstants.appName, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
                     const SizedBox(height: AppDimensions.spaceXXL),
-                    PhoneTextField(controller: _phoneController, enabled: !isSubmitting),
+                    EmailTextField(controller: _emailController, enabled: !isSubmitting),
                     const SizedBox(height: AppDimensions.spaceM),
                     PasswordTextField(controller: _passwordController, enabled: !isSubmitting, onSubmitted: (_) => _submit()),
                     const SizedBox(height: AppDimensions.spaceL),
@@ -84,6 +82,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
                           : const Text('ورود'),
                     ),
+                    TextButton(onPressed: isSubmitting ? null : () => context.go(AppRoutes.forgotPassword), child: const Text('رمز عبور را فراموش کرده‌اید؟')),
                     TextButton(onPressed: isSubmitting ? null : () => context.go(AppRoutes.register), child: const Text('حساب ندارید؟ ثبت‌نام')),
                     const SizedBox(height: AppDimensions.spaceXXL),
                     Center(child: Text('نسخه ${AppConstants.appVersion}', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant))),

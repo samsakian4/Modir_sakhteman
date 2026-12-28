@@ -9,6 +9,12 @@ abstract class Validators {
     return null;
   }
 
+  static String? email(String? value) {
+    if (value == null || value.trim().isEmpty) return 'ایمیل اجباری است.';
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$').hasMatch(value.trim())) return 'ایمیل معتبر نیست.';
+    return null;
+  }
+
   static String? phone(String? value) {
     if (value == null || value.trim().isEmpty) return 'شماره موبایل اجباری است.';
     final String normalized = CurrencyFormatter.toEnglishDigits(value.trim());
